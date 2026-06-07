@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>✦ For Ibtissam ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04010f;
+  --bg2:#080118;
+  --rose:#e8517a;
+  --rose2:#c93060;
+  --gold:#f0c080;
+  --lavender:#b48fc8;
+  --starwhite:#f8f0ff;
+  --text:#f0e8ff;
+  --textmuted:#a090b8;
+  --card:rgba(255,255,255,0.04);
+  --cardborder:rgba(232,81,122,0.18);
+  --cardhover:rgba(232,81,122,0.08);
+  --shadow:0 8px 40px rgba(232,81,122,0.12);
+  --glow:0 0 30px rgba(232,81,122,0.25);
+  --font-en:'Cormorant Garamond',serif;
+  --font-body:'Jost',sans-serif;
+  --font-ar:'Noto Naskh Arabic',serif;
+  --lang-font:var(--font-body);
+}
+body.ar{--lang-font:var(--font-ar);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media(hover:none){body{cursor:auto;}#cursor,#cursorTrail{display:none!important;}}
+body.ar{direction:rtl;font-family:var(--font-ar);}
+
+/* Custom cursor */
+#cursor{position:fixed;width:12px;height:12px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s;mix-blend-mode:screen;}
+#cursorTrail{position:fixed;width:32px;height:32px;border:1px solid rgba(232,81,122,0.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all 0.12s ease;mix-blend-mode:screen;}
+
+/* SPACE CANVAS */
+#spaceCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* Shooting stars layer */
+#shootCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+
+/* ===================== LOGIN ===================== */
+#loginScreen{
+  position:fixed;inset:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 60%,rgba(180,60,120,0.15) 0%,transparent 70%),var(--bg);
+}
+.login-wrap{
+  position:relative;z-index:2;
+  background:rgba(15,5,30,0.85);
+  border:1px solid rgba(232,81,122,0.3);
+  border-radius:24px;
+  padding:60px 48px;
+  width:min(440px,92vw);
+  text-align:center;
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 80px rgba(232,81,122,0.15),inset 0 1px 0 rgba(255,255,255,0.07);
+  animation:loginFloat 4s ease-in-out infinite;
+}
+@keyframes loginFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.login-crown{font-size:3rem;margin-bottom:20px;display:block;filter:drop-shadow(0 0 20px gold);}
+.login-title-en{font-family:var(--font-en);font-size:2.4rem;font-weight:300;color:var(--gold);letter-spacing:0.05em;line-height:1.2;}
+.login-title-ar{font-family:var(--font-ar);font-size:1.5rem;color:var(--lavender);margin-top:6px;line-height:1.6;}
+.lang-toggle{display:flex;gap:8px;justify-content:center;margin:24px 0 28px;}
+.lang-btn{padding:7px 22px;border-radius:50px;border:1px solid rgba(232,81,122,0.4);background:transparent;color:var(--textmuted);font-size:0.85rem;cursor:pointer;transition:all 0.25s;font-family:var(--font-body);}
+.lang-btn.active{background:rgba(232,81,122,0.2);border-color:var(--rose);color:var(--rose);}
+.login-input{
+  width:100%;padding:14px 20px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(232,81,122,0.25);
+  border-radius:12px;
+  color:var(--text);font-family:var(--font-body);font-size:1rem;
+  outline:none;margin-bottom:14px;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.login-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,81,122,0.1);}
+.login-input::placeholder{color:var(--textmuted);}
+.login-btn{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--rose2),var(--rose));
+  border:none;border-radius:12px;
+  color:white;font-size:1rem;font-weight:500;
+  font-family:var(--font-body);cursor:pointer;
+  letter-spacing:0.05em;
+  transition:all 0.3s;
+  box-shadow:0 4px 20px rgba(232,81,122,0.35);
+}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,81,122,0.5);}
+.login-err{color:#ff6b6b;font-size:0.85rem;margin-top:10px;height:20px;}
+.login-sub{color:var(--textmuted);font-size:0.82rem;margin-top:16px;line-height:1.6;}
+
+/* Stars around login */
+.login-star{position:absolute;color:var(--gold);animation:twinkle 2s ease-in-out infinite;pointer-events:none;}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1);}50%{opacity:1;transform:scale(1.3);}}
+
+/* ===================== APP ===================== */
+#app{display:none;position:relative;z-index:2;min-height:100vh;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:500;
+  background:rgba(4,1,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(232,81,122,0.12);
+  padding:0 24px;
+  display:flex;align-items:center;gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  height:58px;
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-logo{font-family:var(--font-en);font-size:1.3rem;color:var(--gold);letter-spacing:0.1em;margin-right:16px;white-space:nowrap;font-weight:300;}
+.nav-btn{
+  padding:7px 18px;border-radius:50px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--textmuted);font-size:0.8rem;
+  font-family:var(--font-body);cursor:pointer;
+  white-space:nowrap;transition:all 0.25s;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-btn:hover{color:var(--text);border-color:rgba(232,81,122,0.3);}
+.nav-btn.active{color:var(--rose);border-color:rgba(232,81,122,0.5);background:rgba(232,81,122,0.08);}
+.nav-lang{margin-left:auto;display:flex;gap:6px;}
+
+/* SECTIONS */
+.section{display:none;padding:48px 24px;max-width:1000px;margin:0 auto;}
+.section.active{display:block;animation:fadeUp 0.5s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Section header */
+.sec-header{text-align:center;margin-bottom:48px;}
+.sec-title{font-family:var(--font-en);font-size:3rem;font-weight:300;letter-spacing:0.05em;color:var(--gold);line-height:1;}
+.sec-title-ar{font-family:var(--font-ar);font-size:1.6rem;color:var(--lavender);margin-top:8px;display:none;}
+.sec-sub{color:var(--textmuted);font-size:0.9rem;margin-top:12px;letter-spacing:0.05em;}
+.sec-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:16px auto 0;}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border:1px solid var(--cardborder);
+  border-radius:20px;
+  padding:28px;
+  margin-bottom:20px;
+  transition:border-color 0.3s,background 0.3s;
+}
+.card:hover{border-color:rgba(232,81,122,0.35);background:var(--cardhover);}
+
+/* BTN */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 24px;border-radius:50px;
+  background:linear-gradient(135deg,var(--rose2),var(--rose));
+  border:none;color:white;
+  font-family:var(--font-body);font-size:0.87rem;font-weight:500;
+  cursor:pointer;letter-spacing:0.04em;
+  transition:all 0.25s;
+  box-shadow:0 4px 16px rgba(232,81,122,0.3);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,81,122,0.45);}
+.btn-ghost{background:transparent;border:1px solid rgba(232,81,122,0.4);color:var(--rose);box-shadow:none;}
+.btn-ghost:hover{background:rgba(232,81,122,0.1);box-shadow:none;}
+
+/* ===================== HOME ===================== */
+.home-hero{
+  text-align:center;padding:80px 20px 60px;
+  position:relative;
+}
+.home-hero-title{
+  font-family:var(--font-en);
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:300;
+  line-height:1.15;
+  letter-spacing:0.04em;
+}
+.home-hero-title .line1{color:var(--starwhite);}
+.home-hero-title .line2{color:var(--rose);font-style:italic;}
+.home-hero-ar{font-family:var(--font-ar);font-size:1.6rem;color:var(--lavender);margin-top:16px;line-height:1.8;display:none;}
+.home-hero-msg{color:var(--textmuted);font-size:1rem;max-width:500px;margin:24px auto 0;line-height:1.8;letter-spacing:0.02em;}
+.home-hero-msg-ar{display:none;font-family:var(--font-ar);font-size:1.05rem;color:var(--textmuted);max-width:500px;margin:16px auto 0;line-height:2;}
+.hero-orbit{position:relative;width:120px;height:120px;margin:40px auto;}
+.hero-planet{
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#e8517a,#6b1a3a);
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 40px rgba(232,81,122,0.6),inset -10px -5px 20px rgba(0,0,0,0.5);
+}
+.hero-ring{
+  position:absolute;top:50%;left:50%;
+  width:120px;height:30px;
+  border:2px solid rgba(232,81,122,0.35);
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotateX(70deg);
+  animation:ringRotate 8s linear infinite;
+}
+@keyframes ringRotate{from{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(0deg);}to{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(360deg);}}
+
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:40px;}
+.home-tile{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,81,122,0.15);
+  border-radius:18px;padding:26px 16px;
+  text-align:center;cursor:pointer;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.home-tile::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(232,81,122,0.12),transparent 70%);
+  opacity:0;transition:opacity 0.3s;
+}
+.home-tile:hover{transform:translateY(-6px);border-color:rgba(232,81,122,0.4);box-shadow:var(--glow);}
+.home-tile:hover::before{opacity:1;}
+.home-tile .tile-icon{font-size:2.2rem;margin-bottom:12px;display:block;}
+.home-tile h3{font-family:var(--font-en);font-size:0.95rem;font-weight:400;color:var(--gold);letter-spacing:0.05em;}
+.home-tile h3.ar{font-family:var(--font-ar);font-size:1rem;}
+.home-tile p{color:var(--textmuted);font-size:0.78rem;margin-top:5px;line-height:1.5;}
+
+/* ===================== QUOTES ===================== */
+.quote-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:32px;}
+.qfilter{
+  padding:7px 18px;border-radius:50px;
+  border:1px solid rgba(232,81,122,0.25);
+  background:transparent;color:var(--textmuted);
+  font-size:0.8rem;cursor:pointer;transition:all 0.2s;
+  font-family:var(--font-body);
+}
+.qfilter.active,.qfilter:hover{border-color:var(--rose);color:var(--rose);background:rgba(232,81,122,0.08);}
+.big-quote{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,81,122,0.2);
+  border-radius:24px;padding:48px 40px;
+  text-align:center;position:relative;overflow:hidden;
+  margin-bottom:24px;
+}
+.big-quote::before{
+  content:'"';
+  font-family:var(--font-en);font-size:12rem;line-height:1;
+  color:rgba(232,81,122,0.06);
+  position:absolute;top:-20px;left:20px;
+  pointer-events:none;
+}
+.big-quote-text{
+  font-family:var(--font-en);font-size:1.6rem;font-style:italic;
+  font-weight:300;color:var(--starwhite);line-height:1.7;
+  position:relative;z-index:1;
+}
+.big-quote-text.ar{font-family:var(--font-ar);font-size:1.3rem;font-style:normal;}
+.big-quote-author{color:var(--rose);margin-top:20px;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;}
+.big-quote-cat{
+  display:inline-block;
+  border:1px solid rgba(232,81,122,0.4);
+  color:var(--rose);padding:4px 14px;
+  border-radius:50px;font-size:0.75rem;
+  margin-top:14px;letter-spacing:0.08em;
+}
+.quote-actions-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+
+/* ===================== CYCLE ===================== */
+.cycle-phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0;}
+.phase-tile{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,81,122,0.15);
+  border-radius:18px;padding:22px;
+  transition:all 0.3s;
+}
+.phase-tile:hover{border-color:rgba(232,81,122,0.4);transform:translateY(-4px);}
+.phase-num{font-family:var(--font-en);font-size:2rem;font-weight:300;color:var(--rose);opacity:0.6;}
+.phase-name{font-size:1rem;font-weight:500;color:var(--gold);margin:6px 0;}
+.phase-days{font-size:0.78rem;color:var(--textmuted);margin-bottom:12px;}
+.phase-info{font-size:0.83rem;color:var(--text);line-height:1.7;}
+.phase-info-ar{font-family:var(--font-ar);font-size:0.88rem;display:none;}
+.cycle-calc-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px;}
+.form-group{flex:1;min-width:160px;}
+.form-label{font-size:0.78rem;color:var(--textmuted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;display:block;}
+.form-input{
+  width:100%;padding:11px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(232,81,122,0.25);
+  border-radius:10px;color:var(--text);
+  font-family:var(--font-body);font-size:0.9rem;outline:none;
+  transition:border-color 0.3s;
+}
+.form-input:focus{border-color:var(--rose);}
+.cycle-result{
+  background:rgba(232,81,122,0.06);
+  border:1px solid rgba(232,81,122,0.2);
+  border-radius:16px;padding:24px;margin-top:16px;
+  display:none;
+}
+.cycle-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:16px;}
+.cycle-stat{text-align:center;}
+.cycle-stat-val{font-family:var(--font-en);font-size:1.4rem;font-weight:300;color:var(--rose);}
+.cycle-stat-lbl{font-size:0.75rem;color:var(--textmuted);margin-top:4px;letter-spacing:0.05em;}
+
+/* ===================== JOKES ===================== */
+.joke-wrap{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(240,192,128,0.2);
+  border-radius:24px;padding:44px 40px;
+  text-align:center;
+}
+.joke-emoji-big{font-size:3.5rem;margin-bottom:24px;display:block;animation:jokeWobble 2s ease-in-out infinite;}
+@keyframes jokeWobble{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
+.joke-setup{font-size:1.2rem;color:var(--starwhite);line-height:1.7;font-weight:300;}
+.joke-setup.ar{font-family:var(--font-ar);font-size:1.1rem;}
+.joke-punchline{
+  margin-top:24px;padding:20px;
+  background:rgba(240,192,128,0.06);
+  border:1px solid rgba(240,192,128,0.2);
+  border-radius:14px;
+  font-size:1.05rem;color:var(--gold);line-height:1.7;
+  display:none;
+}
+.joke-punchline.ar{font-family:var(--font-ar);}
+.joke-act{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+
+/* ===================== JOURNAL ===================== */
+.journal-editor{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(232,81,122,0.2);
+  border-radius:20px;padding:28px;
+  margin-bottom:24px;
+}
+.journal-title-input{
+  width:100%;padding:12px 0;
+  background:transparent;border:none;
+  border-bottom:1px solid rgba(232,81,122,0.2);
+  color:var(--gold);font-family:var(--font-en);font-size:1.4rem;
+  font-weight:300;letter-spacing:0.03em;outline:none;
+  margin-bottom:20px;transition:border-color 0.3s;
+}
+.journal-title-input:focus{border-bottom-color:var(--rose);}
+.journal-title-input::placeholder{color:rgba(232,81,122,0.3);}
+.journal-textarea{
+  width:100%;min-height:240px;
+  background:transparent;border:none;
+  color:var(--text);font-family:var(--font-body);font-size:0.95rem;
+  line-height:2;outline:none;resize:vertical;
+}
+.journal-textarea.ar{font-family:var(--font-ar);direction:rtl;font-size:1rem;}
+.journal-textarea::placeholder{color:rgba(255,255,255,0.15);}
+.journal-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.journal-date-lbl{font-size:0.78rem;color:var(--textmuted);letter-spacing:0.06em;}
+.journal-acts{display:flex;gap:8px;flex-wrap:wrap;}
+.journal-entries{margin-top:32px;}
+.j-entry{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,81,122,0.12);
+  border-radius:16px;padding:20px 24px;
+  margin-bottom:12px;transition:all 0.25s;
+}
+.j-entry:hover{border-color:rgba(232,81,122,0.3);}
+.j-entry-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+.j-entry-title{font-family:var(--font-en);font-size:1.05rem;color:var(--gold);font-weight:300;}
+.j-entry-title.ar{font-family:var(--font-ar);}
+.j-entry-date{font-size:0.75rem;color:var(--textmuted);}
+.j-entry-preview{color:var(--textmuted);font-size:0.85rem;margin-top:10px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.j-entry-acts{display:flex;gap:6px;margin-top:12px;}
+
+/* ===================== GALLERY ===================== */
+.gallery-tabs{display:flex;gap:12px;margin-bottom:28px;}
+.gtab{
+  padding:9px 24px;border-radius:50px;
+  border:1px solid rgba(232,81,122,0.25);
+  background:transparent;color:var(--textmuted);
+  cursor:pointer;font-size:0.85rem;transition:all 0.25s;
+  font-family:var(--font-body);
+}
+.gtab.active,.gtab:hover{border-color:var(--rose);color:var(--rose);background:rgba(232,81,122,0.08);}
+.gallery-upload-zone{
+  border:2px dashed rgba(232,81,122,0.25);
+  border-radius:18px;padding:40px;text-align:center;
+  cursor:pointer;transition:all 0.3s;margin-bottom:24px;
+}
+.gallery-upload-zone:hover{border-color:var(--rose);background:rgba(232,81,122,0.04);}
+.upload-icon{font-size:2.5rem;margin-bottom:12px;display:block;}
+.upload-label{color:var(--textmuted);font-size:0.9rem;line-height:1.7;}
+.upload-label-ar{display:none;font-family:var(--font-ar);}
+.upload-hint{font-size:0.75rem;color:rgba(255,255,255,0.2);margin-top:8px;}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.img-item{
+  aspect-ratio:1;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(232,81,122,0.15);
+  position:relative;cursor:pointer;
+  transition:all 0.3s;
+}
+.img-item:hover{border-color:rgba(232,81,122,0.5);transform:scale(1.02);}
+.img-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.img-del{
+  position:absolute;top:8px;right:8px;
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(0,0,0,0.7);border:none;
+  color:white;font-size:0.8rem;cursor:pointer;
+  opacity:0;transition:opacity 0.2s;display:flex;align-items:center;justify-content:center;
+}
+.img-item:hover .img-del{opacity:1;}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.vid-item{
+  border-radius:16px;overflow:hidden;
+  border:1px solid rgba(232,81,122,0.15);
+  background:rgba(0,0,0,0.3);
+  position:relative;transition:all 0.3s;
+}
+.vid-item:hover{border-color:rgba(232,81,122,0.4);}
+.vid-item video{width:100%;display:block;max-height:200px;object-fit:cover;}
+.vid-name{padding:10px 14px;font-size:0.8rem;color:var(--textmuted);}
+.vid-del{
+  position:absolute;top:8px;right:8px;
+  background:rgba(0,0,0,0.7);border:none;
+  color:white;font-size:0.8rem;cursor:pointer;
+  padding:5px 10px;border-radius:8px;opacity:0;transition:opacity 0.2s;
+}
+.vid-item:hover .vid-del{opacity:1;}
+.empty-gallery{text-align:center;padding:40px;color:var(--textmuted);font-size:0.9rem;}
+
+/* ===================== READER ===================== */
+.reader-upload-zone{
+  border:2px dashed rgba(180,143,200,0.3);
+  border-radius:18px;padding:40px;text-align:center;
+  cursor:pointer;transition:all 0.3s;margin-bottom:24px;
+}
+.reader-upload-zone:hover{border-color:var(--lavender);background:rgba(180,143,200,0.04);}
+.book-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:24px;}
+.book-item{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(180,143,200,0.2);
+  border-radius:16px;padding:20px;
+  cursor:pointer;transition:all 0.3s;
+  position:relative;
+}
+.book-item:hover{border-color:var(--lavender);transform:translateY(-4px);}
+.book-icon{font-size:2rem;margin-bottom:10px;}
+.book-name{font-size:0.88rem;color:var(--text);line-height:1.4;word-break:break-word;}
+.book-del{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.6);border:none;color:white;
+  font-size:0.75rem;cursor:pointer;padding:4px 8px;border-radius:6px;
+  opacity:0;transition:opacity 0.2s;
+}
+.book-item:hover .book-del{opacity:1;}
+.reader-view{display:none;}
+.reader-bar{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06);
+  margin-bottom:24px;flex-wrap:wrap;
+}
+.reader-bar h3{font-family:var(--font-en);font-weight:300;color:var(--gold);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.reader-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.font-size-ctrl{display:flex;align-items:center;gap:8px;color:var(--textmuted);font-size:0.82rem;}
+.reader-content{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(180,143,200,0.1);
+  border-radius:16px;padding:36px;
+  max-height:600px;overflow-y:auto;
+  font-size:1rem;line-height:2;color:var(--text);
+  white-space:pre-wrap;word-break:break-word;
+  scrollbar-width:thin;scrollbar-color:rgba(232,81,122,0.3) transparent;
+}
+.reader-content.ar{font-family:var(--font-ar);direction:rtl;font-size:1.05rem;}
+.reader-progress{
+  display:flex;align-items:center;gap:10px;margin-top:16px;
+}
+.progress-bar-wrap{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;}
+.progress-bar-fill{height:100%;background:var(--rose);border-radius:2px;transition:width 0.3s;}
+.progress-lbl{font-size:0.75rem;color:var(--textmuted);min-width:35px;text-align:right;}
+
+/* ===================== GAMES ===================== */
+.games-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px;}
+.game-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,81,122,0.15);
+  border-radius:18px;padding:28px 20px;
+  text-align:center;cursor:pointer;transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.game-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 100%,rgba(232,81,122,0.1),transparent 70%);
+  opacity:0;transition:opacity 0.3s;
+}
+.game-card:hover{transform:translateY(-6px);border-color:rgba(232,81,122,0.45);box-shadow:var(--glow);}
+.game-card:hover::after{opacity:1;}
+.game-card .gicon{font-size:2.6rem;margin-bottom:14px;display:block;}
+.game-card h3{font-family:var(--font-en);font-size:1rem;font-weight:400;color:var(--gold);}
+.game-card h3.ar{font-family:var(--font-ar);}
+.game-card p{color:var(--textmuted);font-size:0.78rem;margin-top:6px;line-height:1.5;}
+.game-wrap{display:none;}
+.game-wrap.active{display:block;animation:fadeUp 0.3s ease;}
+.game-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;flex-wrap:wrap;gap:10px;
+}
+.game-topbar h2{font-family:var(--font-en);font-size:1.5rem;font-weight:300;color:var(--gold);}
+.game-score-pill{
+  background:rgba(232,81,122,0.12);
+  border:1px solid rgba(232,81,122,0.3);
+  border-radius:50px;padding:7px 18px;
+  font-size:0.85rem;color:var(--rose);
+}
+canvas{display:block;margin:0 auto;border-radius:16px;border:1px solid rgba(232,81,122,0.2);max-width:100%;}
+.ctrl-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.dpad{display:grid;grid-template-columns:repeat(3,44px);gap:6px;margin:14px auto 0;}
+.dpad-btn{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(232,81,122,0.1);border:1px solid rgba(232,81,122,0.25);
+  color:var(--rose);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.15s;
+}
+.dpad-btn:active{background:rgba(232,81,122,0.3);transform:scale(0.92);}
+
+/* ===================== MISC ===================== */
+.confetti-p{position:fixed;top:-20px;width:8px;height:8px;pointer-events:none;z-index:9999;animation:cfFall linear forwards;}
+@keyframes cfFall{0%{transform:translateY(0) rotateZ(0);opacity:1;}100%{transform:translateY(105vh) rotateZ(720deg);opacity:0;}}
+
+/* Lightbox */
+#lightbox{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,0.92);
+  align-items:center;justify-content:center;
+}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:90vw;max-height:88vh;border-radius:12px;object-fit:contain;}
+#lightbox-close{
+  position:absolute;top:20px;right:24px;
+  background:transparent;border:none;color:white;
+  font-size:1.8rem;cursor:pointer;
+}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:rgba(15,5,30,0.95);border:1px solid rgba(232,81,122,0.4);
+  color:var(--text);padding:12px 24px;border-radius:50px;
+  font-size:0.88rem;z-index:3000;opacity:0;transition:all 0.3s;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(232,81,122,0.3);border-radius:3px;}
+
+/* ===================== MOBILE BOTTOM NAV ===================== */
+#mobileNav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:600;
+  background:rgba(4,1,15,0.97);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(232,81,122,0.15);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  overflow-x:auto;scrollbar-width:none;
+}
+#mobileNav::-webkit-scrollbar{display:none;}
+.mnav-inner{display:flex;gap:2px;min-width:max-content;padding:0 4px;}
+.mnav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 10px;border-radius:12px;border:none;
+  background:transparent;color:var(--textmuted);
+  font-family:var(--font-body);font-size:0.6rem;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;min-width:52px;
+}
+.mnav-btn .micon{font-size:1.3rem;line-height:1;}
+.mnav-btn.active{color:var(--rose);background:rgba(232,81,122,0.1);}
+.mnav-btn:active{transform:scale(0.92);}
+
+/* ===================== RESPONSIVE ===================== */
+
+/* Tablet */
+@media(max-width:768px){
+  body{cursor:auto;}
+  #cursor,#cursorTrail{display:none;}
+  .section{padding:28px 16px 100px;}
+  .sec-title{font-size:2rem;}
+  .home-hero{padding:40px 16px 30px;}
+  .home-hero-title{font-size:clamp(1.8rem,6vw,2.8rem);}
+  .home-grid{grid-template-columns:repeat(3,1fr);gap:10px;}
+  .home-tile{padding:18px 10px;}
+  .home-tile .tile-icon{font-size:1.8rem;margin-bottom:8px;}
+  .home-tile h3{font-size:0.82rem;}
+  .home-tile p{display:none;}
+  .cycle-phase-grid{grid-template-columns:1fr 1fr;}
+  .img-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+  .vid-grid{grid-template-columns:1fr;}
+  .book-list{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+  .games-list{grid-template-columns:repeat(2,1fr);}
+  .game-card{padding:20px 14px;}
+  canvas{width:100% !important;height:auto !important;}
+  .dpad{margin:10px auto 0;}
+  .reader-content{padding:20px;max-height:50vh;}
+  .big-quote{padding:28px 20px;}
+  .big-quote-text{font-size:1.2rem;}
+  .big-quote::before{font-size:7rem;}
+  .card{padding:18px;}
+  .joke-wrap{padding:28px 20px;}
+  .journal-editor{padding:18px;}
+  .login-wrap{padding:36px 24px;}
+  .login-title-en{font-size:1.9rem;}
+  nav{display:none;}
+  #mobileNav{display:block;}
+}
+
+/* Small phones */
+@media(max-width:400px){
+  .section{padding:20px 12px 100px;}
+  .home-grid{grid-template-columns:repeat(2,1fr);}
+  .cycle-phase-grid{grid-template-columns:1fr;}
+  .games-list{grid-template-columns:repeat(2,1fr);}
+  .home-tile{padding:14px 8px;}
+  .sec-title{font-size:1.7rem;}
+  .login-wrap{padding:28px 18px;}
+  .login-title-en{font-size:1.6rem;}
+  .quote-filters{gap:5px;}
+  .qfilter{padding:5px 12px;font-size:0.75rem;}
+  .btn{padding:9px 16px;font-size:0.82rem;}
+  .cycle-calc-row{flex-direction:column;}
+  .form-group{min-width:unset;width:100%;}
+  .gallery-tabs{gap:8px;}
+  .gtab{padding:7px 16px;font-size:0.8rem;}
+  .j-entry{padding:14px 16px;}
+  .dpad{grid-template-columns:repeat(3,40px);gap:5px;}
+  .dpad-btn{width:40px;height:40px;font-size:1rem;}
+  .mnav-btn{min-width:44px;padding:5px 6px;font-size:0.55rem;}
+  .mnav-btn .micon{font-size:1.15rem;}
+  .reader-bar{flex-wrap:wrap;gap:8px;}
+  .reader-controls{width:100%;}
+  .game-topbar h2{font-size:1.2rem;}
+}
+
+/* Make canvas fit mobile width */
+@media(max-width:768px){
+  #snakeCanvas,#flappyCanvas,#fruitCanvas{
+    width:min(400px,calc(100vw - 32px)) !important;
+    height:min(400px,calc(100vw - 32px)) !important;
+  }
+  #flappyCanvas,#fruitCanvas{
+    height:min(450px,calc(100vw)) !important;
+  }
+  #memBoard{
+    grid-template-columns:repeat(4,1fr) !important;
+    max-width:calc(100vw - 48px) !important;
+  }
+  #memBoard > div{height:64px !important;}
+}
+
+/* Fix bottom padding for content above mobile nav */
+@media(max-width:768px){
+  #app{padding-bottom:0;}
+  .section{padding-bottom:110px;}
+  /* Prevent nav-lang from overflowing on mobile — handled by mobileNav */
+  .nav-lang{display:none;}
+  /* Gallery upload zones more touch-friendly */
+  .gallery-upload-zone{padding:28px 16px;}
+  .reader-upload-zone{padding:28px 16px;}
+  /* journal textarea taller on mobile */
+  .journal-textarea{min-height:180px;}
+  /* toast above mobile nav */
+  #toast{bottom:90px;}
+  /* lightbox close bigger tap target */
+  #lightbox-close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;top:16px;right:16px;}
+}
+
+/* ===================== ADKAR ===================== */
+.adkar-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.adkar-tab{
+  padding:9px 22px;border-radius:50px;
+  border:1px solid rgba(240,192,128,0.25);
+  background:transparent;color:var(--textmuted);
+  cursor:pointer;font-size:0.85rem;transition:all 0.25s;
+  font-family:var(--font-body);
+}
+.adkar-tab.active,.adkar-tab:hover{border-color:var(--gold);color:var(--gold);background:rgba(240,192,128,0.08);}
+.adkar-grid{display:grid;gap:14px;}
+.adkar-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(240,192,128,0.15);
+  border-radius:20px;padding:24px 28px;
+  position:relative;overflow:hidden;
+  transition:all 0.3s;
+}
+.adkar-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.adkar-card:hover{border-color:rgba(240,192,128,0.35);}
+.adkar-card:hover::before{opacity:1;}
+.adkar-number{
+  position:absolute;top:16px;right:20px;
+  font-family:var(--font-en);font-size:1.8rem;font-weight:300;
+  color:rgba(240,192,128,0.15);line-height:1;
+}
+.adkar-text{
+  font-family:var(--font-ar);font-size:1.15rem;
+  color:var(--starwhite);line-height:2.2;
+  direction:rtl;text-align:right;
+}
+.adkar-transliteration{
+  font-family:var(--font-body);font-size:0.82rem;
+  color:var(--textmuted);font-style:italic;
+  margin-top:10px;line-height:1.7;
+}
+.adkar-meaning{
+  font-size:0.85rem;color:var(--lavender);
+  margin-top:8px;line-height:1.7;
+  border-top:1px solid rgba(240,192,128,0.1);
+  padding-top:10px;
+}
+.adkar-repeat{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;padding:4px 14px;
+  border:1px solid rgba(240,192,128,0.25);
+  border-radius:50px;font-size:0.78rem;color:var(--gold);
+  cursor:pointer;transition:all 0.2s;user-select:none;
+}
+.adkar-repeat:hover{background:rgba(240,192,128,0.08);}
+.adkar-repeat.done{background:rgba(100,200,100,0.1);border-color:rgba(100,200,100,0.3);color:#90ee90;}
+.adkar-counter{
+  font-family:var(--font-en);font-weight:600;
+  min-width:20px;text-align:center;
+}
+.tasbih-wrap{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(240,192,128,0.2);
+  border-radius:24px;padding:40px 28px;
+  text-align:center;margin-bottom:20px;
+}
+.tasbih-bead{
+  width:130px;height:130px;border-radius:50%;margin:0 auto 24px;
+  background:radial-gradient(circle at 35% 35%,var(--gold),#b8860b);
+  box-shadow:0 0 40px rgba(240,192,128,0.3),inset -8px -8px 16px rgba(0,0,0,0.4);
+  cursor:pointer;transition:transform 0.1s,box-shadow 0.1s;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;user-select:none;
+}
+.tasbih-bead:active{transform:scale(0.93);box-shadow:0 0 20px rgba(240,192,128,0.5);}
+.tasbih-count{font-family:var(--font-en);font-size:4rem;font-weight:300;color:var(--gold);line-height:1;}
+.tasbih-label{color:var(--textmuted);font-size:0.9rem;margin:8px 0 20px;}
+.tasbih-label.ar{font-family:var(--font-ar);font-size:1rem;}
+.tasbih-progress{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0;}
+.tasbih-dot{width:10px;height:10px;border-radius:50%;background:rgba(240,192,128,0.2);transition:background 0.2s;}
+.tasbih-dot.lit{background:var(--gold);box-shadow:0 0 6px rgba(240,192,128,0.6);}
+.tasbih-select{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+.tsb-btn{padding:7px 18px;border-radius:50px;border:1px solid rgba(240,192,128,0.25);background:transparent;color:var(--textmuted);font-size:0.82rem;cursor:pointer;transition:all 0.2s;font-family:var(--font-ar);}
+.tsb-btn.active,.tsb-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(240,192,128,0.08);}
+
+
+/* ===================== SALAT ===================== */
+.salat-location-bar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(180,143,200,0.2);
+  border-radius:16px;padding:16px 20px;margin-bottom:24px;
+}
+.salat-location-bar span{color:var(--textmuted);font-size:0.85rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.salat-date-bar{
+  text-align:center;margin-bottom:28px;
+}
+.salat-date{font-family:var(--font-en);font-size:1rem;color:var(--textmuted);letter-spacing:0.05em;}
+.salat-hijri{font-family:var(--font-ar);font-size:1rem;color:var(--lavender);margin-top:4px;direction:rtl;}
+.salat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;margin-bottom:24px;
+}
+.salat-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(180,143,200,0.15);
+  border-radius:20px;padding:22px 16px;
+  text-align:center;transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.salat-card.next-prayer{
+  border-color:var(--rose);
+  background:rgba(232,81,122,0.07);
+  box-shadow:0 0 20px rgba(232,81,122,0.15);
+}
+.salat-card.next-prayer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--rose),transparent);
+}
+.salat-card.passed{opacity:0.45;}
+.salat-icon{font-size:1.8rem;margin-bottom:10px;}
+.salat-name-ar{font-family:var(--font-ar);font-size:1.1rem;color:var(--gold);direction:rtl;}
+.salat-name-en{font-size:0.75rem;color:var(--textmuted);letter-spacing:0.05em;text-transform:uppercase;margin-top:2px;}
+.salat-time{font-family:var(--font-en);font-size:1.6rem;font-weight:300;color:var(--starwhite);margin-top:10px;letter-spacing:0.03em;}
+.salat-next-badge{
+  display:inline-block;background:var(--rose);color:white;
+  font-size:0.65rem;padding:2px 10px;border-radius:50px;
+  margin-top:8px;letter-spacing:0.06em;text-transform:uppercase;
+}
+.salat-countdown{
+  text-align:center;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(232,81,122,0.15);
+  border-radius:16px;padding:20px;margin-bottom:24px;
+}
+.salat-countdown-label{font-size:0.75rem;color:var(--textmuted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+.salat-countdown-label.ar{font-family:var(--font-ar);font-size:0.9rem;letter-spacing:0;}
+.salat-countdown-time{font-family:var(--font-en);font-size:2.4rem;font-weight:300;color:var(--rose);}
+.salat-countdown-name{color:var(--lavender);font-size:0.9rem;margin-top:6px;}
+.salat-countdown-name.ar{font-family:var(--font-ar);font-size:1rem;}
+.salat-method-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.salat-method-row label{font-size:0.78rem;color:var(--textmuted);letter-spacing:0.05em;}
+.salat-method-row select{
+  padding:7px 12px;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(180,143,200,0.2);border-radius:10px;
+  color:var(--text);font-family:var(--font-body);font-size:0.82rem;outline:none;
+  cursor:pointer;
+}
+.salat-loading{text-align:center;padding:60px;color:var(--textmuted);}
+.salat-error{text-align:center;padding:40px;color:var(--rose);font-size:0.9rem;}
+@media(max-width:500px){
+  .salat-grid{grid-template-columns:repeat(3,1fr);}
+  .salat-card{padding:16px 10px;}
+  .salat-time{font-size:1.3rem;}
+  .salat-icon{font-size:1.4rem;}
+}
+
+
+/* ===================== CHAT ===================== */
+.chat-wrap{
+  display:flex;flex-direction:column;
+  height:calc(100vh - 160px);min-height:500px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(232,81,122,0.18);
+  border-radius:24px;overflow:hidden;
+}
+.chat-header{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 22px;
+  background:rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(232,81,122,0.12);
+  flex-shrink:0;
+}
+.chat-avatar{
+  width:44px;height:44px;border-radius:50%;
+  object-fit:cover;border:2px solid rgba(232,81,122,0.4);
+  background:rgba(232,81,122,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;overflow:hidden;
+}
+.chat-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.chat-hinfo h3{font-family:var(--font-en);font-size:1rem;font-weight:400;color:var(--gold);}
+.chat-hinfo p{font-size:0.75rem;color:var(--textmuted);margin-top:2px;}
+.chat-online{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4caf50;margin-right:5px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,0.4);}70%{box-shadow:0 0 0 6px transparent;}}
+.chat-messages{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+  scrollbar-width:thin;scrollbar-color:rgba(232,81,122,0.2) transparent;
+}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(232,81,122,0.2);border-radius:2px;}
+.msg-row{display:flex;align-items:flex-end;gap:8px;animation:msgIn 0.25s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.msg-row.mine{flex-direction:row-reverse;}
+.msg-avatar-sm{
+  width:28px;height:28px;border-radius:50%;
+  flex-shrink:0;overflow:hidden;
+  background:rgba(232,81,122,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:0.9rem;
+}
+.msg-avatar-sm img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.msg-bubble{
+  max-width:68%;padding:11px 16px;
+  border-radius:18px;line-height:1.6;font-size:0.92rem;
+  word-break:break-word;position:relative;
+}
+.msg-row.mine .msg-bubble{
+  background:linear-gradient(135deg,var(--rose2),var(--rose));
+  color:white;border-bottom-right-radius:4px;
+}
+.msg-row.theirs .msg-bubble{
+  background:rgba(255,255,255,0.06);
+  color:var(--text);border-bottom-left-radius:4px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.msg-bubble.ar{font-family:var(--font-ar);direction:rtl;text-align:right;}
+.msg-time{font-size:0.65rem;opacity:0.6;margin-top:4px;display:block;}
+.msg-row.mine .msg-time{text-align:right;}
+.msg-date-divider{
+  text-align:center;font-size:0.72rem;color:var(--textmuted);
+  padding:4px 14px;background:rgba(255,255,255,0.04);
+  border-radius:50px;margin:4px auto;
+}
+.chat-input-row{
+  display:flex;align-items:flex-end;gap:10px;
+  padding:14px 16px;border-top:1px solid rgba(232,81,122,0.1);
+  background:rgba(255,255,255,0.02);flex-shrink:0;
+}
+.chat-input{
+  flex:1;padding:12px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(232,81,122,0.2);
+  border-radius:50px;color:var(--text);
+  font-family:var(--font-body);font-size:0.92rem;
+  outline:none;resize:none;max-height:120px;overflow-y:auto;
+  transition:border-color 0.3s;line-height:1.5;
+}
+.chat-input:focus{border-color:var(--rose);}
+.chat-input::placeholder{color:var(--textmuted);}
+.chat-send{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rose2),var(--rose));
+  border:none;color:white;font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;box-shadow:0 4px 12px rgba(232,81,122,0.3);
+}
+.chat-send:hover{transform:scale(1.08);}
+.chat-send:active{transform:scale(0.95);}
+.chat-empty{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  color:var(--textmuted);font-size:0.9rem;gap:12px;
+}
+.chat-typing{
+  padding:8px 16px;font-size:0.78rem;color:var(--textmuted);
+  font-style:italic;height:26px;flex-shrink:0;
+}
+.chat-conn-status{
+  text-align:center;font-size:0.72rem;padding:6px;
+  color:var(--textmuted);flex-shrink:0;
+}
+.chat-conn-status.connected{color:#4caf50;}
+.chat-conn-status.error{color:var(--rose);}
+/* Chat mobile overhaul */
+@media(max-width:768px){
+  /* On mobile the chat takes full remaining viewport */
+  #chatSection{
+    padding:0 !important;
+    /* remove section padding so chat fills screen edge-to-edge */
+  }
+  #chatSection .sec-header{
+    padding:24px 16px 16px;
+    margin-bottom:0;
+  }
+  .chat-wrap{
+    height:calc(100dvh - 200px); /* dvh = dynamic viewport, handles keyboard */
+    min-height:340px;
+    border-radius:16px;
+    margin:0 8px 8px;
+  }
+  .chat-header{
+    padding:12px 14px;
+  }
+  .chat-messages{
+    padding:12px 10px;
+    gap:9px;
+  }
+  .msg-bubble{
+    max-width:80%;
+    padding:9px 13px;
+    font-size:0.88rem;
+  }
+  .msg-avatar-sm{
+    width:24px;height:24px;font-size:0.8rem;
+  }
+  .chat-input-row{
+    padding:10px 10px;
+    padding-bottom:max(10px, env(safe-area-inset-bottom));
+    gap:8px;
+  }
+  .chat-input{
+    padding:10px 14px;
+    font-size:0.88rem;
+    border-radius:22px;
+  }
+  .chat-send{
+    width:40px;height:40px;font-size:1.1rem;
+  }
+  .chat-typing{
+    padding:4px 12px;height:22px;font-size:0.72rem;
+  }
+  .chat-conn-status{
+    font-size:0.68rem;padding:3px;
+  }
+}
+@media(max-width:400px){
+  .chat-wrap{
+    height:calc(100dvh - 190px);
+    border-radius:12px;
+    margin:0 4px 4px;
+  }
+  .msg-bubble{max-width:85%;font-size:0.85rem;}
+  .chat-header{padding:10px 12px;}
+  .chat-hinfo h3{font-size:0.9rem;}
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="spaceCanvas"></canvas>
+<canvas id="shootCanvas"></canvas>
+<div id="cursor"></div>
+<div id="cursorTrail"></div>
+<div id="toast"></div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div id="mobileNav">
+  <div class="mnav-inner">
+    <button class="mnav-btn active" onclick="goSec('home')"><span class="micon">🏠</span><span class="n-en">Home</span><span class="n-ar" style="display:none">الرئيسية</span></button>
+    <button class="mnav-btn" onclick="goSec('quotes')"><span class="micon">💌</span><span class="n-en">Quotes</span><span class="n-ar" style="display:none">اقتباسات</span></button>
+    <button class="mnav-btn" onclick="goSec('cycle')"><span class="micon">🌸</span><span class="n-en">Wellness</span><span class="n-ar" style="display:none">صحة</span></button>
+    <button class="mnav-btn" onclick="goSec('jokes')"><span class="micon">😄</span><span class="n-en">Laughs</span><span class="n-ar" style="display:none">ضحكات</span></button>
+    <button class="mnav-btn" onclick="goSec('journal')"><span class="micon">📔</span><span class="n-en">Journal</span><span class="n-ar" style="display:none">مذكرات</span></button>
+    <button class="mnav-btn" onclick="goSec('gallery')"><span class="micon">🖼</span><span class="n-en">Gallery</span><span class="n-ar" style="display:none">معرض</span></button>
+    <button class="mnav-btn" onclick="goSec('reader')"><span class="micon">📚</span><span class="n-en">Novels</span><span class="n-ar" style="display:none">روايات</span></button>
+    <button class="mnav-btn" onclick="goSec('games')"><span class="micon">🎮</span><span class="n-en">Games</span><span class="n-ar" style="display:none">ألعاب</span></button>
+    <button class="mnav-btn" onclick="goSec('adkar')"><span class="micon">🤲</span><span class="n-en">Adkar</span><span class="n-ar" style="display:none">أذكار</span></button>
+    <button class="mnav-btn" onclick="goSec('chat')"><span class="micon">💬</span><span class="n-en">Chat</span><span class="n-ar" style="display:none">رسائل</span></button>
+    <button class="mnav-btn" onclick="goSec('salat')"><span class="micon">🕌</span><span class="n-en">Salat</span><span class="n-ar" style="display:none">الصلاة</span></button>
+    <button class="mnav-btn" onclick="toggleMobileLang()" id="mLangBtn"><span class="micon">🌐</span><span id="mLangLbl">EN</span></button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox"><button id="lightbox-close" onclick="closeLightbox()">✕</button><img id="lightboxImg" src="" alt=""></div>
+
+<!-- ======== LOGIN ======== -->
+<div id="loginScreen">
+  <div class="login-wrap" id="loginWrap">
+    <span class="login-crown">👑</span>
+    <div class="login-title-en" id="ltEn">Welcome, Ibtissam</div>
+    <div class="login-title-ar" id="ltAr">أهلاً يا إبتسام</div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="lbEn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="lbAr" onclick="setLang('ar')">العربية</button>
+    </div>
+    <input class="login-input" id="loginUser" type="text" placeholder="Username · اسم المستخدم" />
+    <input class="login-input" id="loginPass" type="password" placeholder="Password · كلمة السر" />
+    <button class="login-btn" onclick="doLogin()" id="loginBtnEl">✦ Enter My World · ادخلي عالمي ✦</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-sub" id="loginSub">A secret space made only for you 🌸<br><span dir="rtl" style="font-family:var(--font-ar)">مساحة سرية صُنعت خصيصاً لكِ 🌸</span></div>
+    <div style="margin-top:14px">
+      <span style="color:var(--textmuted);font-size:0.82rem" class="n-en">First time here?</span>
+      <span style="color:var(--textmuted);font-size:0.82rem;font-family:var(--font-ar);display:none" class="n-ar">أول مرة هنا؟</span>
+      <button onclick="showRegister()" style="background:none;border:none;color:var(--rose);font-size:0.82rem;cursor:pointer;text-decoration:underline;font-family:var(--font-body);padding:0 4px" class="n-en">Create your account</button>
+      <button onclick="showRegister()" style="background:none;border:none;color:var(--rose);font-size:0.82rem;cursor:pointer;text-decoration:underline;font-family:var(--font-ar);padding:0 4px;display:none" class="n-ar">أنشئي حسابكِ</button>
+    </div>
+    <!-- Stars around box -->
+    <span class="login-star" style="top:10px;left:14px;font-size:1rem;animation-delay:0s">✦</span>
+    <span class="login-star" style="top:10px;right:14px;font-size:0.7rem;animation-delay:0.5s">✦</span>
+    <span class="login-star" style="bottom:20px;left:20px;font-size:0.8rem;animation-delay:1s">✦</span>
+    <span class="login-star" style="bottom:20px;right:20px;font-size:1.1rem;animation-delay:1.5s">✦</span>
+    <span class="login-star" style="top:50%;left:-14px;font-size:0.6rem;animation-delay:0.8s">★</span>
+    <span class="login-star" style="top:50%;right:-14px;font-size:0.6rem;animation-delay:1.3s">★</span>
+  </div>
+
+  <!-- REGISTER PANEL -->
+  <div class="login-wrap" id="registerWrap" style="display:none">
+    <span class="login-crown">🌸</span>
+    <div class="login-title-en">Create Your Account</div>
+    <div class="login-title-ar" style="font-family:var(--font-ar);font-size:1.4rem;color:var(--lavender);margin-top:6px">أنشئي حسابكِ</div>
+    <div style="margin-top:24px"></div>
+    <input class="login-input" id="regUser" type="text" placeholder="Choose a username · اختاري اسم مستخدم" autocomplete="off"/>
+    <input class="login-input" id="regPass" type="password" placeholder="Choose a password · اختاري كلمة سر" autocomplete="new-password"/>
+    <input class="login-input" id="regPass2" type="password" placeholder="Confirm password · تأكيدي كلمة السر" autocomplete="new-password"/>
+    <button class="login-btn" onclick="doRegister()">✦ Register · سجّلي ✦</button>
+    <div class="login-err" id="regErr"></div>
+    <div style="margin-top:16px">
+      <button onclick="showLogin()" style="background:none;border:none;color:var(--textmuted);font-size:0.82rem;cursor:pointer;text-decoration:underline;font-family:var(--font-body)">← Back to login · رجوع للدخول</button>
+    </div>
+    <span class="login-star" style="top:10px;left:14px;font-size:1rem;animation-delay:0s">✦</span>
+    <span class="login-star" style="top:10px;right:14px;font-size:0.7rem;animation-delay:0.5s">✦</span>
+    <span class="login-star" style="bottom:20px;left:20px;font-size:0.8rem;animation-delay:1s">✦</span>
+    <span class="login-star" style="bottom:20px;right:20px;font-size:1.1rem;animation-delay:1.5s">✦</span>
+  </div>
+</div>
+
+<!-- ======== APP ======== -->
+<div id="app">
+  <nav>
+    <span class="nav-logo">✦ Ibtissam</span>
+    <button class="nav-btn active" onclick="goSec('home')"><span class="n-en">Home</span><span class="n-ar" style="display:none">الرئيسية</span></button>
+    <button class="nav-btn" onclick="goSec('quotes')"><span class="n-en">Quotes</span><span class="n-ar" style="display:none">اقتباسات</span></button>
+    <button class="nav-btn" onclick="goSec('cycle')"><span class="n-en">Wellness</span><span class="n-ar" style="display:none">صحتكِ</span></button>
+    <button class="nav-btn" onclick="goSec('jokes')"><span class="n-en">Laughs</span><span class="n-ar" style="display:none">ضحكات</span></button>
+    <button class="nav-btn" onclick="goSec('journal')"><span class="n-en">Journal</span><span class="n-ar" style="display:none">مذكراتي</span></button>
+    <button class="nav-btn" onclick="goSec('gallery')"><span class="n-en">Gallery</span><span class="n-ar" style="display:none">معرضي</span></button>
+    <button class="nav-btn" onclick="goSec('reader')"><span class="n-en">Novels</span><span class="n-ar" style="display:none">روايات</span></button>
+    <button class="nav-btn" onclick="goSec('games')"><span class="n-en">Games</span><span class="n-ar" style="display:none">ألعاب</span></button>
+    <button class="nav-btn" onclick="goSec('adkar')"><span class="n-en">Adkar</span><span class="n-ar" style="display:none">أذكار</span></button>
+    <button class="nav-btn" onclick="goSec('chat')"><span class="n-en">💬 Messages</span><span class="n-ar" style="display:none">💬 رسائل</span></button>
+    <button class="nav-btn" onclick="goSec('salat')"><span class="n-en">Prayer Times</span><span class="n-ar" style="display:none">أوقات الصلاة</span></button>
+    <div class="nav-lang">
+      <button class="lang-btn active" id="navLbEn" onclick="setLang('en')" style="font-size:0.75rem;padding:5px 14px">EN</button>
+      <button class="lang-btn" id="navLbAr" onclick="setLang('ar')" style="font-size:0.75rem;padding:5px 14px">AR</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div class="section active" id="homeSection">
+    <div class="home-hero">
+      <div class="hero-orbit">
+        <div class="hero-planet"></div>
+        <div class="hero-ring"></div>
+      </div>
+      <h1 class="home-hero-title">
+        <span class="line1 n-en">Ibtissam,</span>
+        <span class="line1 n-ar" style="display:none;font-family:var(--font-ar)">إبتسام،</span><br>
+        <span class="line2 n-en">Entire Universe</span>
+        <span class="line2 n-ar" style="display:none;font-family:var(--font-ar)">كوني كله</span>
+      </h1>
+      <p class="home-hero-msg n-en">This space was built with every star in the sky — just for you. Explore, dream, and feel loved every single moment.</p>
+      <p class="home-hero-msg-ar n-ar">هذه المساحة بُنيت بكل نجمة في السماء — خصيصاً لكِ. استكشفي، احلمي، وأحسّي بالحب في كل لحظة.</p>
+    </div>
+    <div class="home-grid">
+      <div class="home-tile" onclick="goSec('quotes')"><span class="tile-icon">💌</span><h3 class="n-en">Quotes</h3><h3 class="n-ar" style="display:none">اقتباسات</h3><p class="n-en">Words that speak of you</p><p class="n-ar" style="display:none">كلمات تتحدث عنكِ</p></div>
+      <div class="home-tile" onclick="goSec('cycle')"><span class="tile-icon">🌸</span><h3 class="n-en">Wellness</h3><h3 class="n-ar" style="display:none">صحتكِ</h3><p class="n-en">Your beautiful body</p><p class="n-ar" style="display:none">جسدكِ الجميل</p></div>
+      <div class="home-tile" onclick="goSec('jokes')"><span class="tile-icon">😄</span><h3 class="n-en">Laughs</h3><h3 class="n-ar" style="display:none">ضحكات</h3><p class="n-en">For your smile</p><p class="n-ar" style="display:none">من أجل ابتسامتكِ</p></div>
+      <div class="home-tile" onclick="goSec('journal')"><span class="tile-icon">📔</span><h3 class="n-en">Journal</h3><h3 class="n-ar" style="display:none">مذكراتي</h3><p class="n-en">Your secret heart</p><p class="n-ar" style="display:none">قلبكِ السري</p></div>
+      <div class="home-tile" onclick="goSec('gallery')"><span class="tile-icon">🖼</span><h3 class="n-en">Gallery</h3><h3 class="n-ar" style="display:none">معرضي</h3><p class="n-en">Photos & videos</p><p class="n-ar" style="display:none">صورك وفيديوهاتك</p></div>
+      <div class="home-tile" onclick="goSec('reader')"><span class="tile-icon">📚</span><h3 class="n-en">Novels</h3><h3 class="n-ar" style="display:none">روايات</h3><p class="n-en">Upload & read</p><p class="n-ar" style="display:none">حمّلي واقرئي</p></div>
+      <div class="home-tile" onclick="goSec('games')"><span class="tile-icon">🎮</span><h3 class="n-en">Games</h3><h3 class="n-ar" style="display:none">ألعاب</h3><p class="n-en">Play & relax</p><p class="n-ar" style="display:none">العبي واسترخي</p></div>
+      <div class="home-tile" onclick="goSec('adkar')"><span class="tile-icon">🤲</span><h3 class="n-en">Adkar</h3><h3 class="n-ar" style="display:none">أذكار</h3><p class="n-en">Morning, evening & more</p><p class="n-ar" style="display:none">أذكار الصباح والمساء</p></div>
+      <div class="home-tile" onclick="goSec('chat')"><span class="tile-icon">💬</span><h3 class="n-en">Messages</h3><h3 class="n-ar" style="display:none">رسائل</h3><p class="n-en">Talk to him</p><p class="n-ar" style="display:none">تحدثي معه</p></div>
+      <div class="home-tile" onclick="goSec('salat')"><span class="tile-icon">🕌</span><h3 class="n-en">Prayer Times</h3><h3 class="n-ar" style="display:none">أوقات الصلاة</h3><p class="n-en">Exact daily times</p><p class="n-ar" style="display:none">أوقات دقيقة يومياً</p></div>
+    </div>
+  </div>
+
+  <!-- QUOTES -->
+  <div class="section" id="quotesSection">
+    <div class="sec-header">
+      <div class="sec-title n-en">Love Letters</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">رسائل الحب</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Words crafted from starlight — just for you</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">كلمات نُسجت من نور النجوم — لكِ وحدكِ</div>
+    </div>
+    <div class="quote-filters" id="qfilters"></div>
+    <div class="big-quote" id="bigQuote"></div>
+    <div class="quote-actions-row">
+      <button class="btn" onclick="nextQ()">✦ <span class="n-en">Next Quote</span><span class="n-ar" style="display:none">اقتباس آخر</span></button>
+      <button class="btn btn-ghost" onclick="copyQ()">⊡ <span class="n-en">Copy</span><span class="n-ar" style="display:none">نسخ</span></button>
+    </div>
+  </div>
+
+  <!-- CYCLE -->
+  <div class="section" id="cycleSection">
+    <div class="sec-header">
+      <div class="sec-title n-en">Your Wellness</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">صحتكِ وجسدكِ</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Understanding your beautiful body — real science, real care</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">فهم جسدكِ الجميل — علم حقيقي، رعاية حقيقية</div>
+    </div>
+    <div class="card">
+      <div style="font-size:0.75rem;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;margin-bottom:16px" class="n-en">Cycle Calculator</div>
+      <div style="font-size:0.75rem;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;margin-bottom:16px;font-family:var(--font-ar);display:none" class="n-ar">حاسبة الدورة</div>
+      <div class="cycle-calc-row">
+        <div class="form-group">
+          <label class="form-label n-en">Last period start</label>
+          <label class="form-label n-ar" style="display:none;font-family:var(--font-ar)">بداية آخر دورة</label>
+          <input class="form-input" id="lpDate" type="date">
+        </div>
+        <div class="form-group" style="max-width:140px">
+          <label class="form-label n-en">Cycle length (days)</label>
+          <label class="form-label n-ar" style="display:none;font-family:var(--font-ar)">طول الدورة</label>
+          <input class="form-input" id="cLen" type="number" value="28" min="21" max="40">
+        </div>
+        <button class="btn" onclick="calcCycle()">✦ <span class="n-en">Calculate</span><span class="n-ar" style="display:none">احسبي</span></button>
+      </div>
+      <div class="cycle-result" id="cycleResult"></div>
+    </div>
+    <div class="cycle-phase-grid" id="phaseGrid"></div>
+    <div class="card" style="margin-top:8px">
+      <div style="font-size:0.75rem;letter-spacing:0.1em;color:var(--lavender);text-transform:uppercase;margin-bottom:20px" class="n-en">Natural Relief & Care</div>
+      <div style="font-size:0.75rem;letter-spacing:0.1em;color:var(--lavender);text-transform:uppercase;margin-bottom:20px;font-family:var(--font-ar);display:none" class="n-ar">راحة طبيعية ورعاية</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px" id="reliefGrid"></div>
+    </div>
+  </div>
+
+  <!-- JOKES -->
+  <div class="section" id="jokesSection">
+    <div class="sec-header">
+      <div class="sec-title n-en">Laugh a Little</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">اضحكي قليلاً</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Because your smile is my favourite thing in the universe</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">لأن ابتسامتكِ هي أجمل شيء في الكون</div>
+    </div>
+    <div class="joke-wrap" id="jokeWrap"></div>
+    <div class="joke-act" id="jokeAct">
+      <button class="btn" onclick="showPunch()" id="punchBtn">🥁 <span class="n-en">Punchline!</span><span class="n-ar" style="display:none">النهاية!</span></button>
+      <button class="btn btn-ghost" onclick="nextJoke()">→ <span class="n-en">Next</span><span class="n-ar" style="display:none">التالية</span></button>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="section" id="journalSection">
+    <div class="sec-header">
+      <div class="sec-title n-en">Secret Journal</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">مذكراتي السرية</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Your thoughts, your dreams, your soul — this space is yours alone</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">أفكارك، أحلامك، روحك — هذه المساحة لكِ وحدكِ</div>
+    </div>
+    <div class="journal-editor">
+      <div class="journal-meta">
+        <span class="journal-date-lbl" id="jDateLbl"></span>
+        <div>
+          <button class="btn btn-ghost" style="font-size:0.78rem;padding:6px 14px" id="jDirBtn" onclick="toggleJDir()">⇄ AR</button>
+        </div>
+      </div>
+      <input class="journal-title-input n-en" id="jTitle" placeholder="Title your entry... a chapter of your story">
+      <input class="journal-title-input n-ar" id="jTitleAr" placeholder="عنوان مذكرتكِ... فصل من قصتكِ" style="display:none;font-family:var(--font-ar)">
+      <textarea class="journal-textarea" id="jText" placeholder="Begin writing here, Ibtissam... What is your heart carrying today?&#10;&#10;Every word you write becomes a star in your own universe. ✦"></textarea>
+      <div class="journal-acts" style="margin-top:14px">
+        <button class="btn" onclick="saveJEntry()">✦ <span class="n-en">Save Entry</span><span class="n-ar" style="display:none">حفظ</span></button>
+        <button class="btn btn-ghost" onclick="downloadAllEntries()">↓ <span class="n-en">Download All</span><span class="n-ar" style="display:none">تنزيل الكل</span></button>
+        <button class="btn btn-ghost" style="color:var(--textmuted);border-color:rgba(255,255,255,0.1)" onclick="clearJournalForm()">✕ <span class="n-en">Clear</span><span class="n-ar" style="display:none">مسح</span></button>
+      </div>
+    </div>
+    <div class="journal-entries" id="jEntries"></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="section" id="gallerySection">
+    <div class="sec-header">
+      <div class="sec-title n-en">My Gallery</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">معرضي</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Your photos on one side — your videos on the other</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">صورك في جانب — فيديوهاتك في جانب آخر</div>
+    </div>
+    <div class="gallery-tabs">
+      <button class="gtab active" id="gtabImg" onclick="switchGTab('img')">
+        <span class="n-en">📷 Photos</span><span class="n-ar" style="display:none">📷 الصور</span>
+      </button>
+      <button class="gtab" id="gtabVid" onclick="switchGTab('vid')">
+        <span class="n-en">🎬 Videos</span><span class="n-ar" style="display:none">🎬 الفيديوهات</span>
+      </button>
+    </div>
+    <!-- Photos panel -->
+    <div id="gImgPanel">
+      <div class="gallery-upload-zone" onclick="document.getElementById('imgUploader').click()">
+        <input type="file" id="imgUploader" accept="image/*" multiple style="display:none" onchange="handleImgUpload(event)">
+        <span class="upload-icon">🌸</span>
+        <div class="upload-label n-en">Click to upload your photos<br><span style="color:var(--rose)">or drag & drop here</span></div>
+        <div class="upload-label-ar n-ar">اضغطي لرفع صورك<br><span style="color:var(--rose)">أو اسحبيها وأفلتيها هنا</span></div>
+        <div class="upload-hint n-en">JPG, PNG, WEBP, GIF supported</div>
+        <div class="upload-hint n-ar" style="font-family:var(--font-ar);display:none">JPG، PNG، WEBP، GIF مدعومة</div>
+      </div>
+      <div class="img-grid" id="imgGrid"></div>
+    </div>
+    <!-- Videos panel -->
+    <div id="gVidPanel" style="display:none">
+      <div class="gallery-upload-zone" onclick="document.getElementById('vidUploader').click()">
+        <input type="file" id="vidUploader" accept="video/*" multiple style="display:none" onchange="handleVidUpload(event)">
+        <span class="upload-icon">🎬</span>
+        <div class="upload-label n-en">Click to upload your videos<br><span style="color:var(--rose)">MP4, MOV, WEBM supported</span></div>
+        <div class="upload-label-ar n-ar">اضغطي لرفع الفيديوهات<br><span style="color:var(--rose)">MP4، MOV، WEBM مدعومة</span></div>
+      </div>
+      <div class="vid-grid" id="vidGrid"></div>
+    </div>
+  </div>
+
+  <!-- READER -->
+  <div class="section" id="readerSection">
+    <div class="sec-header">
+      <div class="sec-title n-en">Novel Reader</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">قارئة الروايات</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Upload your favourite novels and read them right here</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">حمّلي رواياتك المفضلة واقرئيها هنا مباشرة</div>
+    </div>
+    <div id="readerLibrary">
+      <div class="reader-upload-zone" onclick="document.getElementById('novelUploader').click()">
+        <input type="file" id="novelUploader" accept=".txt,.text" multiple style="display:none" onchange="handleNovelUpload(event)">
+        <span class="upload-icon">📚</span>
+        <div class="upload-label n-en">Upload .txt novels / books<br><span style="color:var(--lavender)">Click here or drag & drop</span></div>
+        <div class="upload-label-ar n-ar">حمّلي روايات بصيغة .txt<br><span style="color:var(--lavender)">اضغطي هنا أو اسحبي وأفلتي</span></div>
+        <div class="upload-hint n-en">Plain text files (.txt) — Arabic & English supported</div>
+        <div class="upload-hint n-ar" style="font-family:var(--font-ar);display:none">ملفات نصية — اللغتان العربية والإنجليزية مدعومتان</div>
+      </div>
+      <div class="book-list" id="bookList"></div>
+    </div>
+    <div class="reader-view" id="readerView">
+      <div class="reader-bar">
+        <button class="btn btn-ghost" style="font-size:0.8rem;padding:7px 16px" onclick="closeReader()">← <span class="n-en">Library</span><span class="n-ar" style="display:none">المكتبة</span></button>
+        <h3 id="readerTitle"></h3>
+        <div class="reader-controls">
+          <div class="font-size-ctrl">A
+            <input type="range" min="12" max="22" value="15" style="width:70px" oninput="setReaderFont(this.value)">
+          A+</div>
+          <button class="btn btn-ghost" style="font-size:0.78rem;padding:6px 14px" onclick="toggleReaderDir()" id="rdirBtn">⇄ AR</button>
+        </div>
+      </div>
+      <div class="reader-content" id="readerContent"></div>
+      <div class="reader-progress">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="readerPB" style="width:0%"></div></div>
+        <span class="progress-lbl" id="readerPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMES -->
+  <div class="section" id="gamesSection">
+    <div class="sec-header">
+      <div class="sec-title n-en">Play & Dream</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">العبي واحلمي</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Little games for your little heart ✦</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">ألعاب صغيرة لقلبكِ الجميل ✦</div>
+    </div>
+    <div class="games-list" id="gamesMenu">
+      <div class="game-card" onclick="startGame('snake')"><span class="gicon">🐍</span><h3 class="n-en">Snake</h3><h3 class="n-ar" style="display:none">الثعبان</h3><p class="n-en">Eat apples, avoid walls</p><p class="n-ar" style="display:none">كلي التفاح وتجنبي الجدران</p></div>
+      <div class="game-card" onclick="startGame('flappy')"><span class="gicon">🦋</span><h3 class="n-en">Flappy Butterfly</h3><h3 class="n-ar" style="display:none">الفراشة الطائرة</h3><p class="n-en">Fly without touching pipes</p><p class="n-ar" style="display:none">حلّقي دون لمس العوائق</p></div>
+      <div class="game-card" onclick="startGame('fruits')"><span class="gicon">🍓</span><h3 class="n-en">Fruit Slash</h3><h3 class="n-ar" style="display:none">تقطيع الفواكه</h3><p class="n-en">Slice the flying fruits</p><p class="n-ar" style="display:none">اقطعي الفواكه الطائرة</p></div>
+      <div class="game-card" onclick="startGame('memory')"><span class="gicon">💖</span><h3 class="n-en">Memory Love</h3><h3 class="n-ar" style="display:none">لعبة الذاكرة</h3><p class="n-en">Find the matching pairs</p><p class="n-ar" style="display:none">ابحثي عن الأزواج المتطابقة</p></div>
+    </div>
+    <div class="game-wrap" id="snakeWrap">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" style="font-size:0.8rem;padding:7px 16px" onclick="exitGame()">← <span class="n-en">Back</span><span class="n-ar" style="display:none">رجوع</span></button>
+        <h2>🐍 Snake</h2>
+        <div class="game-score-pill"><span class="n-en">Score:</span><span class="n-ar" style="display:none">النقاط:</span> <span id="snakeScore">0</span></div>
+      </div>
+      <canvas id="snakeCanvas" width="400" height="400"></canvas>
+      <div class="ctrl-row"><button class="btn" onclick="startSnake()">▶ <span class="n-en">Start</span><span class="n-ar" style="display:none">ابدئي</span></button></div>
+      <div class="dpad">
+        <div></div><button class="dpad-btn" onclick="sDir(0,-1)">↑</button><div></div>
+        <button class="dpad-btn" onclick="sDir(-1,0)">←</button>
+        <button class="dpad-btn" onclick="sDir(0,1)">↓</button>
+        <button class="dpad-btn" onclick="sDir(1,0)">→</button>
+      </div>
+    </div>
+    <div class="game-wrap" id="flappyWrap">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" style="font-size:0.8rem;padding:7px 16px" onclick="exitGame()">← <span class="n-en">Back</span><span class="n-ar" style="display:none">رجوع</span></button>
+        <h2>🦋 Flappy Butterfly</h2>
+        <div class="game-score-pill"><span class="n-en">Score:</span><span class="n-ar" style="display:none">النقاط:</span> <span id="flappyScore">0</span></div>
+      </div>
+      <canvas id="flappyCanvas" width="400" height="450"></canvas>
+      <div class="ctrl-row"><button class="btn" onclick="doFlap()" id="flapBtn">🦋 <span class="n-en">Flap! (Space / Tap)</span><span class="n-ar" style="display:none">حلّقي! (مسافة/لمس)</span></button></div>
+    </div>
+    <div class="game-wrap" id="fruitsWrap">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" style="font-size:0.8rem;padding:7px 16px" onclick="exitGame()">← <span class="n-en">Back</span><span class="n-ar" style="display:none">رجوع</span></button>
+        <h2>🍓 Fruit Slash</h2>
+        <div class="game-score-pill" id="fruitScorePill"><span class="n-en">Score:</span><span class="n-ar" style="display:none">النقاط:</span> <span id="fruitsScore">0</span> · <span id="fruitsLives">❤❤❤</span></div>
+      </div>
+      <canvas id="fruitCanvas" width="400" height="450" style="touch-action:none;cursor:crosshair"></canvas>
+      <div class="ctrl-row"><button class="btn" onclick="startFruits()">▶ <span class="n-en">Start</span><span class="n-ar" style="display:none">ابدئي</span></button><p style="color:var(--textmuted);font-size:0.8rem;width:100%;text-align:center;margin-top:8px" class="n-en">Drag mouse / finger over fruits to slash them</p><p style="color:var(--textmuted);font-size:0.8rem;width:100%;text-align:center;margin-top:8px;font-family:var(--font-ar);display:none" class="n-ar">اسحبي الإصبع أو الفأرة فوق الفواكه لتقطيعها</p></div>
+    </div>
+    <div class="game-wrap" id="memoryWrap">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" style="font-size:0.8rem;padding:7px 16px" onclick="exitGame()">← <span class="n-en">Back</span><span class="n-ar" style="display:none">رجوع</span></button>
+        <h2>💖 Memory Love</h2>
+        <div class="game-score-pill"><span class="n-en">Moves:</span><span class="n-ar" style="display:none">المحاولات:</span> <span id="memMoves">0</span></div>
+      </div>
+      <div id="memBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px;margin:0 auto"></div>
+      <div class="ctrl-row" style="margin-top:16px"><button class="btn" onclick="startMem()">🔀 <span class="n-en">New Game</span><span class="n-ar" style="display:none">لعبة جديدة</span></button></div>
+    </div>
+  </div>
+
+
+  <!-- ADKAR -->
+  <div class="section" id="adkarSection">
+    <div class="sec-header">
+      <div class="sec-title n-en" style="font-family:var(--font-en)">Adkar & Du'a</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">أذكار وأدعية</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Morning remembrance, evening remembrance, supplications & tasbih</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">أذكار الصباح، أذكار المساء، أدعية مأثورة، وتسبيح</div>
+    </div>
+    <div class="adkar-tabs">
+      <button class="adkar-tab active" onclick="switchAdkar('sabah',this)" id="atSabah">🌅 <span class="n-en">Morning</span><span class="n-ar" style="display:none">الصباح</span></button>
+      <button class="adkar-tab" onclick="switchAdkar('masa',this)">🌙 <span class="n-en">Evening</span><span class="n-ar" style="display:none">المساء</span></button>
+      <button class="adkar-tab" onclick="switchAdkar('duaa',this)">🤲 <span class="n-en">Du'a</span><span class="n-ar" style="display:none">أدعية</span></button>
+      <button class="adkar-tab" onclick="switchAdkar('tasbih',this)">📿 <span class="n-en">Tasbih</span><span class="n-ar" style="display:none">تسبيح</span></button>
+    </div>
+    <div id="adkarContent"></div>
+  </div>
+
+
+  <!-- SALAT -->
+  <div class="section" id="salatSection">
+    <div class="sec-header">
+      <div class="sec-title n-en" style="font-family:var(--font-en)">Prayer Times</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">أوقات الصلاة</div>
+      <div class="sec-divider"></div>
+      <div class="sec-sub n-en">Exact prayer times for your location, updated daily</div>
+      <div class="sec-sub n-ar" style="display:none;font-family:var(--font-ar)">أوقات الصلاة الدقيقة لموقعكِ، محدّثة يومياً</div>
+    </div>
+    <div class="salat-location-bar">
+      <span id="salatLocLabel" class="n-en">📍 Location not detected yet</span>
+      <span id="salatLocLabelAr" class="n-ar" style="display:none;font-family:var(--font-ar)">📍 لم يتم تحديد الموقع بعد</span>
+      <div class="salat-method-row">
+        <label class="n-en">Method:</label>
+        <label class="n-ar" style="display:none;font-family:var(--font-ar)">الطريقة:</label>
+        <select id="salatMethod" onchange="loadSalatTimes()">
+          <option value="2">ISNA (North America)</option>
+          <option value="3" selected>Muslim World League</option>
+          <option value="4">Umm Al-Qura (Saudi)</option>
+          <option value="5">Egyptian Authority</option>
+          <option value="1">University of Islamic Sciences, Karachi</option>
+        </select>
+      </div>
+      <button class="btn" style="font-size:0.8rem;padding:8px 18px" onclick="getSalatLocation()">🔄 <span class="n-en">Detect Location</span><span class="n-ar" style="display:none">تحديد الموقع</span></button>
+    </div>
+    <div id="salatBody">
+      <div class="salat-loading">
+        <div style="font-size:2.5rem;margin-bottom:16px">🕌</div>
+        <div class="n-en">Tap "Detect Location" to get your prayer times</div>
+        <div class="n-ar" style="display:none;font-family:var(--font-ar)">اضغطي "تحديد الموقع" للحصول على أوقات الصلاة</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CHAT -->
+  <div class="section" id="chatSection">
+    <div class="sec-header">
+      <div class="sec-title n-en" style="font-family:var(--font-en)">Messages</div>
+      <div class="sec-title n-ar" style="display:none;font-family:var(--font-ar)">رسائل</div>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="chat-wrap">
+      <div class="chat-header">
+        <div class="chat-avatar" id="chatAvatarHer">💫</div>
+        <div class="chat-hinfo">
+          <h3 id="chatPartnerName">Knight 🗡️</h3>
+          <p><span class="chat-online"></span><span class="n-en">Online</span><span class="n-ar" style="display:none">متصل</span></p>
+        </div>
+      </div>
+      <div class="chat-conn-status" id="chatConnStatus">Connecting...</div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-empty">
+          <div style="font-size:2.5rem">💌</div>
+          <div class="n-en">No messages yet — say hello!</div>
+          <div class="n-ar" style="display:none;font-family:var(--font-ar)">لا رسائل بعد — قولي مرحباً!</div>
+        </div>
+      </div>
+      <div class="chat-typing" id="chatTyping"></div>
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chatInput" rows="1"
+          placeholder="Type a message... | اكتبي رسالة..."
+          onkeydown="chatKeyDown(event)"
+          oninput="chatInputResize(this);sendTyping()"></textarea>
+        <button class="chat-send" onclick="sendChatMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ===================== SPACE BACKGROUND =====================
+const SC=document.getElementById('spaceCanvas');
+const SX=SC.getContext('2d');
+const SHC=document.getElementById('shootCanvas');
+const SHX=SHC.getContext('2d');
+let W,H,stars=[],nebulas=[],shootingStars=[];
+
+function resizeCanvases(){
+  W=SC.width=SHC.width=window.innerWidth;
+  H=SC.height=SHC.height=window.innerHeight;
+}
+resizeCanvases();
+window.addEventListener('resize',resizeCanvases);
+
+// Generate stars
+function initStars(){
+  stars=[];
+  for(let i=0;i<300;i++){
+    stars.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.5+0.3,
+      a:Math.random(),da:0.003+Math.random()*0.012,
+      phase:Math.random()*Math.PI*2,
+      color:`hsl(${280+Math.random()*80},${50+Math.random()*50}%,${70+Math.random()*30}%)`
+    });
+  }
+  // Nebulas
+  nebulas=[
+    {x:W*0.15,y:H*0.3,r:200,c1:'rgba(180,60,120,0.04)',c2:'transparent'},
+    {x:W*0.8,y:H*0.6,r:250,c1:'rgba(100,60,180,0.05)',c2:'transparent'},
+    {x:W*0.5,y:H*0.8,r:180,c1:'rgba(60,120,180,0.04)',c2:'transparent'},
+  ];
+}
+initStars();
+window.addEventListener('resize',initStars);
+
+let t=0;
+function drawSpace(){
+  SX.clearRect(0,0,W,H);
+  // Nebulas
+  nebulas.forEach(n=>{
+    const g=SX.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r);
+    g.addColorStop(0,n.c1); g.addColorStop(1,n.c2);
+    SX.fillStyle=g; SX.beginPath();
+    SX.arc(n.x,n.y,n.r,0,Math.PI*2); SX.fill();
+  });
+  // Stars
+  t+=0.016;
+  stars.forEach(s=>{
+    const alpha=0.4+0.6*Math.abs(Math.sin(s.phase+t*s.da*20));
+    SX.beginPath();
+    SX.arc(s.x,s.y,s.r,0,Math.PI*2);
+    SX.fillStyle=s.color.replace(/[\d.]+\)$/,alpha+')').replace(/hsl/,'hsla').replace('(','(').replace(',','%,'); 
+    // simpler:
+    SX.globalAlpha=alpha;
+    SX.fillStyle=s.color;
+    SX.fill();
+    SX.globalAlpha=1;
+    // tiny cross sparkle for bright stars
+    if(s.r>1.2){
+      SX.strokeStyle=s.color;
+      SX.globalAlpha=alpha*0.4;
+      SX.lineWidth=0.5;
+      SX.beginPath();
+      SX.moveTo(s.x-s.r*3,s.y); SX.lineTo(s.x+s.r*3,s.y);
+      SX.moveTo(s.x,s.y-s.r*3); SX.lineTo(s.x,s.y+s.r*3);
+      SX.stroke();
+      SX.globalAlpha=1;
+    }
+  });
+}
+
+// Shooting stars
+function spawnShooter(){
+  shootingStars.push({
+    x:Math.random()*W,y:Math.random()*H*0.5,
+    len:80+Math.random()*120,
+    vx:4+Math.random()*5,vy:2+Math.random()*3,
+    life:1,decay:0.015+Math.random()*0.015,
+    w:1.5+Math.random()
+  });
+}
+setInterval(spawnShooter,2200);
+
+function drawShooters(){
+  SHX.clearRect(0,0,W,H);
+  shootingStars=shootingStars.filter(s=>{
+    s.x+=s.vx; s.y+=s.vy; s.life-=s.decay;
+    if(s.life<=0) return false;
+    const g=SHX.createLinearGradient(s.x,s.y,s.x-s.vx/Math.abs(s.vx)*s.len,s.y-s.vy/Math.abs(s.vy)*s.len*(s.len/Math.sqrt(s.vx*s.vx+s.vy*s.vy)));
+    g.addColorStop(0,`rgba(248,240,255,${s.life*0.9})`);
+    g.addColorStop(0.5,`rgba(232,81,122,${s.life*0.4})`);
+    g.addColorStop(1,'transparent');
+    SHX.beginPath();
+    SHX.moveTo(s.x,s.y);
+    SHX.lineTo(s.x-s.vx/Math.abs(s.vx)*s.len,s.y-s.vy/Math.abs(s.vy)*(s.len*s.vy/s.vx));
+    SHX.strokeStyle=g; SHX.lineWidth=s.w;
+    SHX.stroke();
+    return true;
+  });
+}
+
+function spaceLoop(){ drawSpace(); drawShooters(); requestAnimationFrame(spaceLoop); }
+spaceLoop();
+
+// ===================== CURSOR =====================
+const cur=document.getElementById('cursor'),trail=document.getElementById('cursorTrail');
+let mx=0,my=0,trx=0,try_=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY; cur.style.left=mx+'px';cur.style.top=my+'px'; });
+function animTrail(){
+  trx+=(mx-trx)*0.15; try_+=(my-try_)*0.15;
+  trail.style.left=trx+'px'; trail.style.top=try_+'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+
+// ===================== LANGUAGE =====================
+let lang='en';
+function setLang(l){
+  const mlbl=document.getElementById('mLangLbl');
+  if(mlbl) mlbl.textContent=l==='en'?'EN':'AR';
+  lang=l;
+  document.body.classList.toggle('ar',l==='ar');
+  document.querySelectorAll('.n-en').forEach(e=>e.style.display=l==='en'?'':'none');
+  document.querySelectorAll('.n-ar').forEach(e=>e.style.display=l==='ar'?'':'none');
+  // login
+  document.getElementById('ltEn').style.display=l==='en'?'block':'none';
+  document.getElementById('ltAr').style.display=l==='ar'?'block':'none';
+  document.getElementById('lbEn').classList.toggle('active',l==='en');
+  document.getElementById('lbAr').classList.toggle('active',l==='ar');
+  document.getElementById('navLbEn').classList.toggle('active',l==='en');
+  document.getElementById('navLbAr').classList.toggle('active',l==='ar');
+  // section titles
+  document.querySelectorAll('.sec-title.n-en,.sec-title').forEach(e=>{
+    if(e.classList.contains('n-ar')) e.style.display=l==='ar'?'block':'none';
+    else if(e.classList.contains('n-en')) e.style.display=l==='en'?'block':'none';
+  });
+  document.querySelectorAll('.sec-sub.n-en,.sec-sub.n-ar').forEach(e=>{
+    e.style.display=e.classList.contains('n-'+l)?'block':'none';
+  });
+  renderQuote(); renderJoke(); renderJEntries();
+  buildPhases(); buildRelief(); buildQuoteFilters();
+  setJournalDateLabel(); renderAdkar();
+}
+
+// ===================== LOGIN =====================
+function getAccounts(){
+  try{ return JSON.parse(localStorage.getItem('ibtissam_accounts')||'{}'); }catch(e){ return {}; }
+}
+function saveAccounts(obj){ localStorage.setItem('ibtissam_accounts',JSON.stringify(obj)); }
+
+function showRegister(){
+  document.getElementById('loginWrap').style.display='none';
+  document.getElementById('registerWrap').style.display='';
+  document.getElementById('regUser').focus();
+}
+function showLogin(){
+  document.getElementById('registerWrap').style.display='none';
+  document.getElementById('loginWrap').style.display='';
+  document.getElementById('loginUser').focus();
+}
+
+function doRegister(){
+  const u=document.getElementById('regUser').value.trim();
+  const p=document.getElementById('regPass').value;
+  const p2=document.getElementById('regPass2').value;
+  const err=document.getElementById('regErr');
+  if(!u){ err.textContent=lang==='ar'?'❌ أدخلي اسم مستخدم':'❌ Please enter a username'; setTimeout(()=>err.textContent='',2500); return; }
+  if(p.length<4){ err.textContent=lang==='ar'?'❌ كلمة السر قصيرة جداً (4 أحرف على الأقل)':'❌ Password too short (min 4 characters)'; setTimeout(()=>err.textContent='',2500); return; }
+  if(p!==p2){ err.textContent=lang==='ar'?'❌ كلمتا السر غير متطابقتين':'❌ Passwords do not match'; setTimeout(()=>err.textContent='',2500); return; }
+  const accounts=getAccounts();
+  if(accounts[u.toLowerCase()]){ err.textContent=lang==='ar'?'❌ اسم المستخدم محجوز، جرّبي آخر':'❌ Username already taken, try another'; setTimeout(()=>err.textContent='',2500); return; }
+  accounts[u.toLowerCase()]=p;
+  saveAccounts(accounts);
+  // auto-login
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='block';
+  boom();
+  initAll();
+}
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const accounts=getAccounts();
+  // allow original hardcoded or any registered account
+  const valid=(u==='princesse'&&p==='massitbi')||(accounts[u.toLowerCase()]&&accounts[u.toLowerCase()]===p);
+  if(valid){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('app').style.display='block';
+    boom();
+    initAll();
+  } else {
+    const e=document.getElementById('loginErr');
+    e.textContent=lang==='ar'?'❌ اسم المستخدم أو كلمة السر خاطئة، حاولي مجدداً':'❌ Wrong username or password — try again!';
+    setTimeout(()=>e.textContent='',2500);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('loginScreen').style.display!=='none'){
+    if(document.getElementById('registerWrap').style.display==='none'||!document.getElementById('registerWrap').style.display) doLogin();
+    else doRegister();
+  }
+});
+
+function initAll(){
+  renderQuote(); renderJoke(); buildPhases(); buildRelief(); buildQuoteFilters();
+  loadJEntries(); setJournalDateLabel(); loadBooks(); renderImgGrid(); renderVidGrid(); renderAdkar();
+}
+
+// ===================== CONFETTI BOOM =====================
+function boom(){
+  const cols=['#e8517a','#f0c080','#b48fc8','#f8f0ff','#c93060'];
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div'); p.className='confetti-p';
+      p.style.cssText=`left:${Math.random()*100}vw;background:${cols[~~(Math.random()*cols.length)]};
+      border-radius:${Math.random()>.5?'50%':'3px'};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+      animation-duration:${1.5+Math.random()*2}s`;
+      document.body.appendChild(p); setTimeout(()=>p.remove(),4000);
+    },i*40);
+  }
+}
+function toast(msg,dur=2200){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ===================== NAVIGATION =====================
+function goSec(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.mnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id+'Section').classList.add('active');
+  const map={home:0,quotes:1,cycle:2,jokes:3,journal:4,gallery:5,reader:6,games:7,adkar:8,salat:9,chat:10};
+  document.querySelectorAll('.nav-btn')[map[id]]?.classList.add('active');
+  document.querySelectorAll('.mnav-btn')[map[id]]?.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='games') exitGame();
+  if(id==='salat'&&!salatData) getSalatLocation();
+  if(id==='chat') initChat();
+  if(id==='salat'&&salatData) renderSalatTimes();
+}
+function toggleMobileLang(){
+  const newLang=lang==='en'?'ar':'en';
+  setLang(newLang);
+  document.getElementById('mLangLbl').textContent=newLang==='en'?'EN':'AR';
+}
+
+// ===================== QUOTES =====================
+const QUOTES=[
+  {en:"You are not a drop in the ocean. You are the entire ocean in a drop.",ar:"لستِ قطرة في المحيط — إبتسام، المحيط كله في قطرة.",author:"Rumi · رومي",cat:"soul"},
+  {en:"She was a universe — and he was lucky enough to be one of her stars.",ar:"كانت كوناً بأكمله — وكان محظوظاً لأنه كان أحد نجومها.",author:"✦",cat:"love"},
+  {en:"A woman who knows her worth doesn't auction herself — she simply walks.",ar:"المرأة التي تعرف قيمتها لا تُزايد على نفسها — تمشي ببساطة.",author:"✦",cat:"strength"},
+  {en:"The most beautiful thing you can wear is confidence.",ar:"أجمل شيء يمكنكِ ارتداؤه هو الثقة بالنفس.",author:"✦",cat:"beauty"},
+  {en:"Even the darkest night will end and the sun will rise.",ar:"حتى أحلك ليلة ستنتهي وستشرق الشمس.",author:"Victor Hugo",cat:"hope"},
+  {en:"She is both soft and brave — she is a woman.",ar:"إنها ناعمة وشجاعة في آنٍ واحد — إنها امرأة.",author:"✦",cat:"strength"},
+  {en:"You were born to be real, not perfect.",ar:"وُلدتِ لتكوني حقيقية، لا مثالية.",author:"✦",cat:"soul"},
+  {en:"In her eyes lived a thousand unwritten novels.",ar:"في عينيها تسكن ألف رواية لم تُكتب بعد.",author:"✦",cat:"love"},
+  {en:"She turned her wounds into wisdom.",ar:"حوّلت جراحها إلى حكمة.",author:"Oprah",cat:"strength"},
+  {en:"Love is not finding someone to live with — it is finding someone you cannot imagine living without.",ar:"الحب ليس إيجاد شخص تعيشين معه — بل إيجاد شخص لا يمكنكِ تخيّل الحياة بدونه.",author:"✦",cat:"love"},
+  {en:"Your value does not decrease based on someone's inability to see your worth.",ar:"قيمتكِ لا تنقص بسبب عجز شخص ما عن رؤيتها.",author:"✦",cat:"strength"},
+  {en:"Stars can't shine without darkness.",ar:"النجوم لا تتألق إلا في الظلام.",author:"✦",cat:"hope"},
+  {en:"She bloomed in the most unlikely places — that is what made her extraordinary.",ar:"ازدهرت في أكثر الأماكن غير المتوقعة — هذا ما جعلها استثنائية.",author:"✦",cat:"beauty"},
+  {en:"The cure for anything is salt water — sweat, tears, or the sea.",ar:"علاج كل شيء هو الماء المالح — العرق، الدموع، أو البحر.",author:"Isak Dinesen",cat:"hope"},
+  {en:"She remembered who she was, and the game changed.",ar:"تذكّرت من تكون — فتغيّرت اللعبة.",author:"Lalah Delia",cat:"soul"},
+];
+const CATS=[
+  {k:'all',en:'All',ar:'الكل'},{k:'love',en:'Love',ar:'الحب'},
+  {k:'strength',en:'Strength',ar:'القوة'},{k:'beauty',en:'Beauty',ar:'الجمال'},
+  {k:'soul',en:'Soul',ar:'الروح'},{k:'hope',en:'Hope',ar:'الأمل'},
+];
+let qCat='all',qIdx=0,qFiltered=[...QUOTES];
+
+function buildQuoteFilters(){
+  const c=document.getElementById('qfilters'); c.innerHTML='';
+  CATS.forEach(cat=>{
+    const b=document.createElement('button');
+    b.className='qfilter'+(qCat===cat.k?' active':'');
+    b.textContent=lang==='ar'?cat.ar:cat.en;
+    b.onclick=()=>{ qCat=cat.k; qIdx=0; qFiltered=cat.k==='all'?[...QUOTES]:QUOTES.filter(q=>q.cat===cat.k); renderQuote(); buildQuoteFilters(); };
+    c.appendChild(b);
+  });
+}
+function renderQuote(){
+  if(!qFiltered.length) return;
+  const q=qFiltered[qIdx%qFiltered.length];
+  const catObj=CATS.find(c=>c.k===q.cat)||CATS[0];
+  document.getElementById('bigQuote').innerHTML=`
+    <div class="big-quote-text${lang==='ar'?' ar':''}">${lang==='ar'?q.ar:q.en}</div>
+    <div class="big-quote-author">${q.author}</div>
+    <span class="big-quote-cat">${lang==='ar'?catObj.ar:catObj.en}</span>`;
+}
+function nextQ(){ qIdx=(qIdx+1)%qFiltered.length; renderQuote(); }
+function copyQ(){
+  const q=qFiltered[qIdx%qFiltered.length];
+  navigator.clipboard.writeText((lang==='ar'?q.ar:q.en)+' — '+q.author).then(()=>toast(lang==='ar'?'تم النسخ 💕':'Copied! 💕'));
+}
+
+// ===================== CYCLE =====================
+const PHASES=[
+  {num:'01',en:'Menstruation',ar:'الحيض',days:'Days 1–5',
+   info_en:'Your body sheds the uterine lining. Oestrogen & progesterone are low. Cramping, fatigue & sensitivity are real — and valid. Heat pads, chamomile tea & dark chocolate (magnesium!) are your best friends.',
+   info_ar:'يتخلص جسدكِ من بطانة الرحم. هرمونات الأستروجين والبروجسترون في أدنى مستوياتها. التشنجات والتعب والحساسية أمر حقيقي ومبرر — وسادات الحرارة وشاي البابونج والشوكولاتة الداكنة هي أصدقاؤكِ.'},
+  {num:'02',en:'Follicular',ar:'البصيلية',days:'Days 6–13',
+   info_en:'Oestrogen rises and energy returns. Creativity peaks, your mood lifts naturally. Perfect time to learn, socialise and take on new challenges.',
+   info_ar:'يرتفع الأستروجين وتعود الطاقة. تبلغ الإبداعية ذروتها ويتحسن مزاجكِ بشكل طبيعي. وقت مثالي للتعلم والتواصل الاجتماعي.'},
+  {num:'03',en:'Ovulation',ar:'الإباضة',days:'Days 14–15',
+   info_en:'Oestrogen and LH peak — you radiate! Energy is at its highest, skin glows more, and confidence feels natural. The best time for meaningful conversations.',
+   info_ar:'يبلغ الأستروجين وهرمون LH ذروتهما — إبتسام، تشعّين! الطاقة في أعلى مستوياتها والبشرة تتألق. أفضل وقت للمحادثات المهمة.'},
+  {num:'04',en:'Luteal',ar:'الطور الأصفر',days:'Days 16–28',
+   info_en:'Progesterone rises as your body prepares. PMS — bloating, mood shifts, sensitivity — is real hormonal science. Reduce caffeine & salt, gentle yoga, bananas, avocados and nuts help your mood.',
+   info_ar:'يرتفع البروجسترون بينما يستعد جسدكِ. متلازمة ما قبل الحيض — انتفاخ، تقلبات مزاجية، حساسية — علم هرموني حقيقي. قللي الكافيين والملح، واليوغا اللطيفة والموز والأفوكادو والمكسرات تساعد على تحسين المزاج.'},
+];
+const RELIEF=[
+  {icon:'🌿',en:'Herbal Teas',ar:'الأعشاب',list_en:'Chamomile, Ginger, Raspberry leaf, Lemon balm, Cinnamon',list_ar:'البابونج، الزنجبيل، ورق التوت، حشيشة الليمون، القرفة'},
+  {icon:'🥑',en:'Anti-cramp Foods',ar:'أطعمة مضادة للتشنج',list_en:'Bananas, Spinach, Salmon, Dark chocolate 70%+, Pumpkin seeds',list_ar:'الموز، السبانخ، السلمون، الشوكولاتة الداكنة 70%+، بذور اليقطين'},
+  {icon:'🧘',en:'Gentle Movement',ar:'حركة لطيفة',list_en:'Cat-cow yoga, Lower back stretches, Slow walking, Deep breathing',list_ar:'يوغا القطة والبقرة، تمدد أسفل الظهر، المشي الهادئ، التنفس العميق'},
+];
+function buildPhases(){
+  document.getElementById('phaseGrid').innerHTML=PHASES.map(p=>`
+    <div class="phase-tile">
+      <div class="phase-num">${p.num}</div>
+      <div class="phase-name n-en">${p.en} · ${p.days}</div>
+      <div class="phase-name n-ar" style="${lang==='ar'?'':'display:none'};font-family:var(--font-ar)">${p.ar} · ${p.days}</div>
+      <div class="phase-info n-en" style="${lang==='ar'?'display:none':''}">${p.info_en}</div>
+      <div class="phase-info n-ar" style="${lang==='en'?'display:none':'display:block'};font-family:var(--font-ar);direction:rtl">${p.info_ar}</div>
+    </div>`).join('');
+}
+function buildRelief(){
+  document.getElementById('reliefGrid').innerHTML=RELIEF.map(r=>`
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(180,143,200,0.15);border-radius:14px;padding:18px">
+      <div style="font-size:1.8rem;margin-bottom:10px">${r.icon}</div>
+      <div style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--lavender);margin-bottom:8px" class="n-en">${r.en}</div>
+      <div style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--lavender);margin-bottom:8px;font-family:var(--font-ar);${lang==='en'?'display:none':''}" class="n-ar">${r.ar}</div>
+      <div style="font-size:0.82rem;color:var(--textmuted);line-height:1.7" class="n-en">${r.list_en}</div>
+      <div style="font-size:0.82rem;color:var(--textmuted);line-height:1.9;font-family:var(--font-ar);${lang==='en'?'display:none':''}" class="n-ar">${r.list_ar}</div>
+    </div>`).join('');
+}
+function calcCycle(){
+  const d=document.getElementById('lpDate').value;
+  const len=parseInt(document.getElementById('cLen').value)||28;
+  if(!d){toast(lang==='ar'?'اختاري تاريخاً':'Please enter a date');return;}
+  const last=new Date(d);
+  const next=new Date(last); next.setDate(next.getDate()+len);
+  const ovul=new Date(last); ovul.setDate(ovul.getDate()+Math.round(len/2));
+  const today=new Date();
+  const daysSince=Math.max(0,Math.floor((today-last)/86400000));
+  const dayInCycle=((daysSince%len)+1);
+  let phaseEn,phaseAr;
+  if(dayInCycle<=5){phaseEn='🔴 Menstruation — Rest & care for yourself ♡';phaseAr='🔴 الحيض — استريحي واعتني بنفسكِ ♡';}
+  else if(dayInCycle<=13){phaseEn='🌱 Follicular — Energy is returning!';phaseAr='🌱 البصيلية — الطاقة عائدة!';}
+  else if(dayInCycle<=15){phaseEn='🌟 Ovulation — You are radiant!';phaseAr='🌟 الإباضة — إبتسام، تتألقين!';}
+  else{phaseEn='🌙 Luteal — Gentle & nourishing time';phaseAr='🌙 الطور الأصفر — وقت اللطف والتغذية';}
+  const fmt=dt=>dt.toLocaleDateString(lang==='ar'?'ar-SA':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const el=document.getElementById('cycleResult');
+  el.style.display='block';
+  el.innerHTML=`
+    <div style="font-size:1.1rem;font-weight:500;color:var(--rose);margin-bottom:16px">${lang==='ar'?phaseAr:phaseEn}</div>
+    <div class="cycle-result-grid">
+      <div class="cycle-stat"><div class="cycle-stat-val">${fmt(next)}</div><div class="cycle-stat-lbl n-en">Next Period</div><div class="cycle-stat-lbl n-ar" style="${lang==='en'?'display:none':''}">الدورة القادمة</div></div>
+      <div class="cycle-stat"><div class="cycle-stat-val">${fmt(ovul)}</div><div class="cycle-stat-lbl n-en">Est. Ovulation</div><div class="cycle-stat-lbl n-ar" style="${lang==='en'?'display:none':''}">الإباضة المقدّرة</div></div>
+      <div class="cycle-stat"><div class="cycle-stat-val">${lang==='ar'?'اليوم '+dayInCycle:'Day '+dayInCycle}</div><div class="cycle-stat-lbl n-en">Current Cycle Day</div><div class="cycle-stat-lbl n-ar" style="${lang==='en'?'display:none':''}">يوم الدورة الحالية</div></div>
+    </div>`;
+}
+
+// ===================== JOKES =====================
+const JOKES=[
+  {emoji:'😂',en_s:'Why do women never check their bank balance right after shopping?',ar_s:'لماذا لا تتحقق المرأة من رصيد حسابها مباشرة بعد التسوق؟',en_p:'Because ignorance is bliss — and those shoes were absolutely worth it! 👠',ar_p:'لأن الجهل نعمة — وتلك الأحذية كانت تستحق كل قرش! 👠'},
+  {emoji:'🤣',en_s:'My phone has more battery than me on a Monday morning.',ar_s:'هاتفي لديه طاقة أكثر مني صباح الاثنين.',en_p:'And I still manage to look fabulous. That is pure magic. ✨',ar_p:'ومع ذلك أبدو رائعة. هذا سحر خالص. ✨'},
+  {emoji:'💅',en_s:'What is the difference between a woman and a WiFi signal?',ar_s:'ما الفرق بين المرأة وإشارة الواي فاي؟',en_p:'WiFi gets weaker with distance. A woman only gets stronger. 💪',ar_p:'الواي فاي يضعف مع المسافة. المرأة تزداد قوةً. 💪'},
+  {emoji:'☕',en_s:'Scientists say coffee is good for you. A doctor told me.',ar_s:'يقول العلماء إن القهوة مفيدة لكِ. أخبرني بذلك طبيب.',en_p:'I asked how much. He said "at least 3 cups per doctor visit." I visit a lot now. ☕',ar_p:'سألت كم كوباً. قال "ثلاثة أكواب على الأقل لكل زيارة". أنا أزور كثيراً الآن. ☕'},
+  {emoji:'🌸',en_s:'Why are women like stars?',ar_s:'لماذا تشبه المرأة النجوم؟',en_p:'Because even when you can\'t see them — they are still there, shining for you. 🌟',ar_p:'لأنه حتى حين لا تراها — فهي ما زالت موجودة، تضيء من أجلك. 🌟'},
+  {emoji:'😎',en_s:'My GPS said "turn left in 200 metres".',ar_s:'قال لي GPS الخاص بي "اتجهي يساراً بعد 200 متر".',en_p:'"But the right road looks prettier," I said. The GPS is still in therapy. 🗺️',ar_p:'قلت "لكن الطريق اليميني أجمل". الـ GPS ما زال في العلاج النفسي. 🗺️'},
+  {emoji:'💄',en_s:'My lipstick told me I looked beautiful today.',ar_s:'قالت لي أحمر الشفاه اليوم إنني أبدو جميلة.',en_p:'It costs €38. It was absolutely right. 💄',ar_p:'سعره 38 يورو. وكان محقاً تماماً. 💄'},
+  {emoji:'🧁',en_s:'I told myself "just one cupcake".',ar_s:'قلت لنفسي "كيكة واحدة فقط".',en_p:'"Just one" turned into "the whole bakery supports women\'s empowerment." 🧁🧁🧁',ar_p:'"واحدة فقط" تحولت إلى "المخبز كله يدعم تمكين المرأة." 🧁🧁🧁'},
+];
+let jIdx=0,pShown=false;
+function renderJoke(){
+  const j=JOKES[jIdx];
+  document.getElementById('jokeWrap').innerHTML=`
+    <span class="joke-emoji-big">${j.emoji}</span>
+    <div class="joke-setup${lang==='ar'?' ar':''}">${lang==='ar'?j.ar_s:j.en_s}</div>
+    <div class="joke-punchline${lang==='ar'?' ar':''}" id="jPunch">${lang==='ar'?j.ar_p:j.en_p}</div>`;
+  pShown=false;
+  const b=document.getElementById('punchBtn');
+  if(b) b.querySelector('.n-en').textContent='Punchline!';
+}
+function showPunch(){
+  if(!pShown){
+    document.getElementById('jPunch').style.display='block'; pShown=true;
+    document.getElementById('punchBtn').querySelector('.n-en').textContent='😂 Again!';
+  } else nextJoke();
+}
+function nextJoke(){ jIdx=(jIdx+1)%JOKES.length; renderJoke(); }
+
+// ===================== JOURNAL =====================
+let jEntries=[];
+function setJournalDateLabel(){
+  document.getElementById('jDateLbl').textContent=new Date().toLocaleDateString(lang==='ar'?'ar-SA':'en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function toggleJDir(){
+  const ta=document.getElementById('jText');
+  const isAr=ta.dir==='rtl';
+  ta.dir=isAr?'ltr':'rtl';
+  ta.style.fontFamily=isAr?'var(--font-body)':'var(--font-ar)';
+  document.getElementById('jDirBtn').textContent=isAr?'⇄ AR':'⇄ EN';
+}
+function loadJEntries(){
+  try{jEntries=JSON.parse(localStorage.getItem('princesse_j')||'[]');}catch(e){jEntries=[];}
+  renderJEntries();
+}
+function saveJEntry(){
+  const title=(document.getElementById('jTitle').value||document.getElementById('jTitleAr').value).trim();
+  const text=document.getElementById('jText').value.trim();
+  if(!text){toast(lang==='ar'?'اكتبي شيئاً يا إبتسام':'Write something, Ibtissam ✨');return;}
+  jEntries.unshift({id:Date.now(),date:new Date().toISOString(),title:title||(lang==='ar'?'بدون عنوان':'Untitled'),text});
+  localStorage.setItem('princesse_j',JSON.stringify(jEntries));
+  document.getElementById('jTitle').value='';
+  document.getElementById('jTitleAr').value='';
+  document.getElementById('jText').value='';
+  renderJEntries(); boom();
+  toast(lang==='ar'?'تم الحفظ بكل حب 💖':'Saved with all Ibtissam 💖');
+}
+function renderJEntries(){
+  const el=document.getElementById('jEntries');
+  if(!jEntries.length){el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--textmuted);font-size:0.9rem">${lang==='ar'?'مذكراتكِ فارغة حتى الآن... ابدئي الكتابة 🌸':'Your journal awaits its first story... 🌸'}</div>`;return;}
+  el.innerHTML=jEntries.map((e,i)=>`
+    <div class="j-entry">
+      <div class="j-entry-head">
+        <div class="j-entry-title${lang==='ar'?' ar':''}">${e.title}</div>
+        <div class="j-entry-date">${new Date(e.date).toLocaleDateString(lang==='ar'?'ar-SA':'en-GB',{day:'numeric',month:'short',year:'numeric'})}</div>
+      </div>
+      <div class="j-entry-preview">${e.text.substring(0,200)}${e.text.length>200?'...':''}</div>
+      <div class="j-entry-acts">
+        <button class="btn" style="font-size:0.78rem;padding:6px 14px" onclick="downloadEntry(${i})">↓ <span>${lang==='ar'?'تنزيل':'Download'}</span></button>
+        <button class="btn btn-ghost" style="font-size:0.78rem;padding:6px 14px;color:var(--textmuted);border-color:rgba(255,255,255,0.08)" onclick="deleteEntry(${i})">✕</button>
+      </div>
+    </div>`).join('');
+}
+function deleteEntry(i){ if(confirm(lang==='ar'?'حذف هذه المذكرة؟':'Delete this entry?')){jEntries.splice(i,1);localStorage.setItem('princesse_j',JSON.stringify(jEntries));renderJEntries();} }
+function downloadEntry(i){
+  const e=jEntries[i];
+  const b=new Blob([e.title+'\n'+new Date(e.date).toLocaleDateString()+'\n\n'+e.text],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=e.title.replace(/\s/g,'_')+'.txt';a.click();
+}
+function downloadAllEntries(){
+  if(!jEntries.length){toast(lang==='ar'?'لا مذكرات للتنزيل':'No entries yet');return;}
+  const txt=jEntries.map(e=>`=== ${e.title} ===\n${new Date(e.date).toLocaleDateString()}\n\n${e.text}\n\n---\n\n`).join('');
+  const b=new Blob(['✦ My Secret Journal · مذكراتي السرية ✦\n\n'+txt],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my_secret_journal.txt';a.click();
+}
+function clearJournalForm(){ document.getElementById('jTitle').value=''; document.getElementById('jTitleAr').value=''; document.getElementById('jText').value=''; }
+
+// ===================== GALLERY =====================
+let imgs=[],vids=[];
+function switchGTab(t){
+  document.getElementById('gtabImg').classList.toggle('active',t==='img');
+  document.getElementById('gtabVid').classList.toggle('active',t==='vid');
+  document.getElementById('gImgPanel').style.display=t==='img'?'block':'none';
+  document.getElementById('gVidPanel').style.display=t==='vid'?'block':'none';
+}
+function handleImgUpload(e){
+  [...e.target.files].forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{imgs.push({name:f.name,src:ev.target.result});renderImgGrid();};
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+function renderImgGrid(){
+  const g=document.getElementById('imgGrid');
+  if(!imgs.length){g.innerHTML=`<div class="empty-gallery">${lang==='ar'?'لا صور بعد — ارفعي صورك الجميلة 🌸':'No photos yet — upload your beautiful memories 🌸'}</div>`;return;}
+  g.innerHTML=imgs.map((img,i)=>`
+    <div class="img-item" onclick="openLightbox(${i})">
+      <img src="${img.src}" alt="${img.name}">
+      <button class="img-del" onclick="event.stopPropagation();delImg(${i})">✕</button>
+    </div>`).join('');
+}
+function delImg(i){imgs.splice(i,1);renderImgGrid();}
+function openLightbox(i){document.getElementById('lightboxImg').src=imgs[i].src;document.getElementById('lightbox').classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox();});
+
+function handleVidUpload(e){
+  [...e.target.files].forEach(f=>{
+    const url=URL.createObjectURL(f);
+    vids.push({name:f.name,url});renderVidGrid();
+  });
+  e.target.value='';
+}
+function renderVidGrid(){
+  const g=document.getElementById('vidGrid');
+  if(!vids.length){g.innerHTML=`<div class="empty-gallery">${lang==='ar'?'لا فيديوهات بعد — ارفعي ذكرياتك 🎬':'No videos yet — upload your memories 🎬'}</div>`;return;}
+  g.innerHTML=vids.map((v,i)=>`
+    <div class="vid-item">
+      <video src="${v.url}" controls preload="metadata"></video>
+      <div class="vid-name">${v.name}</div>
+      <button class="vid-del" onclick="delVid(${i})">✕</button>
+    </div>`).join('');
+}
+function delVid(i){vids.splice(i,1);renderVidGrid();}
+
+// Drag & drop gallery
+['imgUploader','vidUploader'].forEach(id=>{
+  const zone=document.getElementById(id).parentElement;
+  if(!zone) return;
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--rose)';});
+  zone.addEventListener('dragleave',()=>zone.style.borderColor='');
+  zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';
+    const dt=e.dataTransfer; const inp=document.getElementById(id);
+    if(dt.files.length){ const evt={target:{files:dt.files,value:''}};
+      id==='imgUploader'?handleImgUpload(evt):handleVidUpload(evt); }
+  });
+});
+
+// ===================== NOVEL READER =====================
+let books=[],currentBook=null,readerFontSize=15;
+function loadBooks(){
+  try{books=JSON.parse(localStorage.getItem('princesse_books')||'[]');}catch(e){books=[];}
+  renderBookList();
+}
+function handleNovelUpload(e){
+  [...e.target.files].forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{
+      books.push({name:f.name,text:ev.target.result,pos:0});
+      localStorage.setItem('princesse_books',JSON.stringify(books.map(b=>({name:b.name,text:b.text.substring(0,5000000),pos:b.pos}))));
+      renderBookList();
+    };
+    r.readAsText(f,'UTF-8');
+  });
+  e.target.value='';
+}
+function renderBookList(){
+  const el=document.getElementById('bookList');
+  if(!books.length){el.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--textmuted);font-size:0.9rem">${lang==='ar'?'مكتبتكِ فارغة — حمّلي رواياتكِ المفضلة 📚':'Your library is empty — upload your favourite novels 📚'}</div>`;return;}
+  el.innerHTML=books.map((b,i)=>`
+    <div class="book-item" onclick="openBook(${i})">
+      <div class="book-icon">📖</div>
+      <div class="book-name">${b.name.replace('.txt','')}</div>
+      <button class="book-del" onclick="event.stopPropagation();delBook(${i})">✕</button>
+    </div>`).join('');
+}
+function openBook(i){
+  currentBook=i;
+  document.getElementById('readerLibrary').style.display='none';
+  document.getElementById('readerView').style.display='block';
+  document.getElementById('readerTitle').textContent=books[i].name.replace('.txt','');
+  const rc=document.getElementById('readerContent');
+  rc.textContent=books[i].text;
+  rc.style.fontSize=readerFontSize+'px';
+  rc.scrollTop=books[i].pos||0;
+  rc.addEventListener('scroll',updateProgress);
+  updateProgress();
+}
+function closeReader(){
+  document.getElementById('readerLibrary').style.display='block';
+  document.getElementById('readerView').style.display='none';
+}
+function setReaderFont(v){readerFontSize=v;document.getElementById('readerContent').style.fontSize=v+'px';}
+function toggleReaderDir(){
+  const rc=document.getElementById('readerContent');
+  const isAr=rc.dir==='rtl';
+  rc.dir=isAr?'ltr':'rtl';
+  rc.style.fontFamily=isAr?'var(--font-body)':'var(--font-ar)';
+  document.getElementById('rdirBtn').textContent=isAr?'⇄ AR':'⇄ EN';
+}
+function updateProgress(){
+  const rc=document.getElementById('readerContent');
+  if(!rc) return;
+  const pct=rc.scrollHeight>rc.clientHeight?Math.round(rc.scrollTop/(rc.scrollHeight-rc.clientHeight)*100):100;
+  document.getElementById('readerPB').style.width=pct+'%';
+  document.getElementById('readerPct').textContent=pct+'%';
+  if(currentBook!==null) books[currentBook].pos=rc.scrollTop;
+}
+function delBook(i){books.splice(i,1);localStorage.setItem('princesse_books',JSON.stringify(books));renderBookList();}
+
+// ===================== GAMES =====================
+function startGame(id){
+  document.getElementById('gamesMenu').style.display='none';
+  document.querySelectorAll('.game-wrap').forEach(g=>g.classList.remove('active'));
+  document.getElementById(id+'Wrap').classList.add('active');
+  if(id==='snake') initSnake();
+  if(id==='flappy') initFlappy();
+  if(id==='fruits') initFruits();
+  if(id==='memory') startMem();
+}
+function exitGame(){
+  document.getElementById('gamesMenu').style.display='grid';
+  document.querySelectorAll('.game-wrap').forEach(g=>g.classList.remove('active'));
+  if(snakeIv) clearInterval(snakeIv);
+  if(flappyAF) cancelAnimationFrame(flappyAF);
+  if(fruitsAF) cancelAnimationFrame(fruitsAF);
+}
+
+// ---- SNAKE ----
+let snakeIv=null,snk=[],sDir_={x:1,y:0},food_s={},snkScore=0,snkRunning=false;
+const GW=20,GH=20,GC=20;
+function initSnake(){
+  const c=document.getElementById('snakeCanvas');c.width=GW*GC;c.height=GH*GC;drawSnakeIdle();}
+function drawSnakeIdle(){
+  const c=document.getElementById('snakeCanvas'),x=c.getContext('2d');
+  x.fillStyle='#0a0118';x.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<GW;i++)for(let j=0;j<GH;j++)if((i+j)%2===0){x.fillStyle='rgba(255,255,255,0.02)';x.fillRect(i*GC,j*GC,GC,GC);}
+  x.fillStyle='var(--rose)';x.font='50px serif';x.textAlign='center';
+  x.fillText('🐍',c.width/2,c.height/2+10);
+  x.fillStyle='rgba(240,192,128,0.7)';x.font='14px Jost,sans-serif';
+  x.fillText(lang==='ar'?'اضغطي ابدئي':'Press Start',c.width/2,c.height/2+50);
+}
+function startSnake(){
+  if(snakeIv)clearInterval(snakeIv);
+  snk=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];sDir_={x:1,y:0};snkScore=0;snkRunning=true;
+  document.getElementById('snakeScore').textContent='0';
+  placeFoodS();snakeIv=setInterval(tickSnake,130);
+}
+function placeFoodS(){food_s={x:~~(Math.random()*GW),y:~~(Math.random()*GH)};}
+function tickSnake(){
+  const head={x:snk[0].x+sDir_.x,y:snk[0].y+sDir_.y};
+  if(head.x<0||head.x>=GW||head.y<0||head.y>=GH||snk.some(s=>s.x===head.x&&s.y===head.y)){endSnake();return;}
+  snk.unshift(head);
+  if(head.x===food_s.x&&head.y===food_s.y){snkScore+=10;document.getElementById('snakeScore').textContent=snkScore;placeFoodS();}
+  else snk.pop();
+  drawSnake();
+}
+function drawSnake(){
+  const c=document.getElementById('snakeCanvas'),x=c.getContext('2d');
+  x.fillStyle='#0a0118';x.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<GW;i++)for(let j=0;j<GH;j++)if((i+j)%2===0){x.fillStyle='rgba(255,255,255,0.02)';x.fillRect(i*GC,j*GC,GC,GC);}
+  x.font=(GC-2)+'px serif';x.textAlign='center';
+  x.fillText('🍎',food_s.x*GC+GC/2,food_s.y*GC+GC-2);
+  snk.forEach((s,i)=>{
+    const g=x.createRadialGradient(s.x*GC+GC/2,s.y*GC+GC/2,1,s.x*GC+GC/2,s.y*GC+GC/2,GC/2);
+    g.addColorStop(0,i===0?'#f8a0c0':'#e8517a');g.addColorStop(1,i===0?'#c93060':'#8b1a3a');
+    x.fillStyle=g;x.beginPath();x.roundRect(s.x*GC+1,s.y*GC+1,GC-2,GC-2,4);x.fill();
+  });
+}
+function endSnake(){
+  clearInterval(snakeIv);snkRunning=false;
+  const c=document.getElementById('snakeCanvas'),x=c.getContext('2d');
+  x.fillStyle='rgba(15,5,30,0.85)';x.fillRect(0,c.height/2-40,c.width,80);
+  x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--rose').trim()||'#e8517a';
+  x.font='bold 18px Jost,sans-serif';x.textAlign='center';
+  x.fillText((lang==='ar'?'انتهت اللعبة! نقاطك: ':'Game Over! Score: ')+snkScore,c.width/2,c.height/2+7);
+}
+function sDir(dx,dy){if(dx!==0&&sDir_.x!==0)return;if(dy!==0&&sDir_.y!==0)return;sDir_={x:dx,y:dy};}
+document.addEventListener('keydown',e=>{
+  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(m[e.key]&&snkRunning){sDir(...m[e.key]);e.preventDefault();}
+});
+
+// ---- FLAPPY ----
+let flappyAF=null,bird_={x:80,y:200,vy:0},pipes_=[],flScore=0,flRunning=false;
+const GRAV=0.42,JUMP=-8,PGAP=145,PW=50;
+function initFlappy(){
+  const c=document.getElementById('flappyCanvas');bird_={x:80,y:200,vy:0};pipes_=[];flScore=0;flRunning=false;
+  drawFlappyIdle(c);
+  document.addEventListener('keydown',flKeyH);
+  c.addEventListener('touchstart',e=>{e.preventDefault();doFlap();},{passive:false});
+}
+function flKeyH(e){if(e.code==='Space'){e.preventDefault();doFlap();}}
+function drawFlappyIdle(c){
+  const x=c.getContext('2d');
+  drawFlappyBg(x,c);
+  x.font='34px serif';x.textAlign='center';x.fillText('🦋',80,220);
+  x.fillStyle='rgba(240,192,128,0.7)';x.font='13px Jost,sans-serif';
+  x.fillText(lang==='ar'?'اضغطي للتحليق':'Tap to fly!',c.width/2,300);
+}
+function drawFlappyBg(x,c){
+  const g=x.createLinearGradient(0,0,0,c.height);
+  g.addColorStop(0,'#0a0118');g.addColorStop(1,'#1a0530');
+  x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  // mini stars
+  for(let i=0;i<30;i++){x.fillStyle=`rgba(255,255,255,${0.3+Math.random()*0.4})`;x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height*0.7,Math.random()*1.5,0,Math.PI*2);x.fill();}
+  x.fillStyle='#1a0a20';x.fillRect(0,c.height-35,c.width,35);
+  x.fillStyle='#2a1030';x.fillRect(0,c.height-40,c.width,8);
+}
+function doFlap(){
+  const c=document.getElementById('flappyCanvas');
+  if(!document.getElementById('flappyWrap').classList.contains('active'))return;
+  if(!flRunning){flRunning=true;bird_={x:80,y:200,vy:0};pipes_=[];flScore=0;document.getElementById('flappyScore').textContent='0';if(flappyAF)cancelAnimationFrame(flappyAF);flappyLoop();}
+  bird_.vy=JUMP;
+}
+function flappyLoop(){
+  const c=document.getElementById('flappyCanvas'),x=c.getContext('2d');
+  drawFlappyBg(x,c);
+  if(!pipes_.length||pipes_[pipes_.length-1].x<c.width-180) pipes_.push({x:c.width,y:60+~~(Math.random()*(c.height-PGAP-120)),passed:false});
+  pipes_.forEach(p=>{
+    p.x-=2.5;
+    // top pipe
+    const gt=x.createLinearGradient(p.x,0,p.x+PW,0);gt.addColorStop(0,'#c93060');gt.addColorStop(1,'#e8517a');
+    x.fillStyle=gt;x.fillRect(p.x,0,PW,p.y);x.fillRect(p.x-5,p.y-22,PW+10,22);
+    // bottom pipe
+    x.fillRect(p.x,p.y+PGAP,PW,c.height-p.y-PGAP-35);x.fillRect(p.x-5,p.y+PGAP,PW+10,22);
+    if(!p.passed&&p.x+PW<bird_.x){p.passed=true;flScore++;document.getElementById('flappyScore').textContent=flScore;}
+    if(bird_.x+13>p.x&&bird_.x-13<p.x+PW&&(bird_.y-13<p.y||bird_.y+13>p.y+PGAP)){endFlappy(x,c);return;}
+  });
+  pipes_=pipes_.filter(p=>p.x>-PW);
+  bird_.vy+=GRAV;bird_.y+=bird_.vy;
+  x.font='28px serif';x.textAlign='center';x.fillText('🦋',bird_.x,bird_.y+10);
+  if(bird_.y>c.height-45||bird_.y<0){endFlappy(x,c);return;}
+  flappyAF=requestAnimationFrame(flappyLoop);
+}
+function endFlappy(x,c){
+  flRunning=false;cancelAnimationFrame(flappyAF);
+  x.fillStyle='rgba(15,5,30,0.88)';x.fillRect(0,c.height/2-45,c.width,90);
+  x.fillStyle='#e8517a';x.font='bold 17px Jost,sans-serif';x.textAlign='center';
+  x.fillText((lang==='ar'?'انتهت اللعبة! نقاطك: ':'Game Over! Score: ')+flScore,c.width/2,c.height/2-8);
+  x.fillStyle='rgba(240,192,128,0.7)';x.font='13px Jost,sans-serif';
+  x.fillText(lang==='ar'?'اضغطي للعب مجدداً':'Tap to play again',c.width/2,c.height/2+22);
+}
+
+// ---- FRUITS ----
+let fruitsAF=null,fruits_=[],slash_=[],frScore=0,frLives=3,frRunning=false;
+const FE=['🍓','🍊','🍋','🍇','🍉','🍑','🥝','🍒','🍍'];
+function initFruits(){
+  const c=document.getElementById('fruitCanvas');fruits_=[];slash_=[];frScore=0;frLives=3;frRunning=false;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#0a0118');g.addColorStop(1,'#1a0530');
+  x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  x.font='36px serif';x.textAlign='center';
+  FE.slice(0,5).forEach((f,i)=>x.fillText(f,50+i*68,c.height/2));
+  x.fillStyle='rgba(240,192,128,0.7)';x.font='13px Jost,sans-serif';
+  x.fillText(lang==='ar'?'اضغطي ابدئي':'Press Start',c.width/2,c.height/2+60);
+  c.addEventListener('mousemove',slashAt);
+  c.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];const r=c.getBoundingClientRect();doSlash(t.clientX-r.left,t.clientY-r.top);},{passive:false});
+}
+function startFruits(){
+  if(fruitsAF)cancelAnimationFrame(fruitsAF);
+  fruits_=[];slash_=[];frScore=0;frLives=3;frRunning=true;
+  document.getElementById('fruitsScore').textContent='0';
+  document.getElementById('fruitsLives').textContent='❤❤❤';
+  fruitsLoop();
+}
+function fruitsLoop(){
+  const c=document.getElementById('fruitCanvas'),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#0a0118');g.addColorStop(1,'#1a0530');
+  x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  if(Math.random()<0.022) fruits_.push({x:40+Math.random()*(c.width-80),y:c.height+30,vy:-(6+Math.random()*5),vx:(Math.random()-.5)*2.5,e:FE[~~(Math.random()*FE.length)],r:26,sliced:false,alpha:1});
+  fruits_.forEach(f=>{
+    f.x+=f.vx;f.y+=f.vy;f.vy+=0.16;
+    if(f.sliced)f.alpha=Math.max(0,f.alpha-0.05);
+    x.globalAlpha=f.alpha;x.font='38px serif';x.textAlign='center';
+    if(f.sliced){x.save();x.translate(f.x,f.y);x.rotate(0.4);x.fillText(f.e,f.r/2,0);x.rotate(-0.8);x.fillText(f.e,-f.r/2,0);x.restore();}
+    else x.fillText(f.e,f.x,f.y);
+    x.globalAlpha=1;
+    if(!f.sliced&&f.y>c.height+40){f.sliced=true;frLives--;updateFrLives();if(frLives<=0){endFruits(x,c);return;}}
+  });
+  fruits_=fruits_.filter(f=>f.y<c.height+80&&f.alpha>0);
+  // slash trail
+  slash_.forEach((p,i)=>{x.beginPath();x.arc(p.x,p.y,2,0,Math.PI*2);x.fillStyle=`rgba(232,81,122,${i/slash_.length*0.8})`;x.fill();});
+  if(slash_.length>18)slash_.shift();
+  if(frRunning)fruitsAF=requestAnimationFrame(fruitsLoop);
+}
+function slashAt(e){const c=document.getElementById('fruitCanvas');const r=c.getBoundingClientRect();doSlash(e.clientX-r.left,e.clientY-r.top);}
+function doSlash(mx,my){
+  slash_.push({x:mx,y:my});
+  fruits_.forEach(f=>{if(!f.sliced&&Math.hypot(f.x-mx,f.y-my)<f.r){f.sliced=true;frScore+=10;document.getElementById('fruitsScore').textContent=frScore;}});
+}
+function updateFrLives(){document.getElementById('fruitsLives').textContent=['','❤','❤❤','❤❤❤'][Math.max(0,frLives)]||'💔';}
+function endFruits(x,c){
+  frRunning=false;cancelAnimationFrame(fruitsAF);
+  x.fillStyle='rgba(15,5,30,0.88)';x.fillRect(0,c.height/2-45,c.width,90);
+  x.fillStyle='#e8517a';x.font='bold 17px Jost,sans-serif';x.textAlign='center';
+  x.fillText((lang==='ar'?'انتهت اللعبة! نقاطك: ':'Game Over! Score: ')+frScore,c.width/2,c.height/2-8);
+  x.fillStyle='rgba(240,192,128,0.7)';x.font='13px Jost,sans-serif';
+  x.fillText(lang==='ar'?'اضغطي ابدئي للعب مجدداً':'Press Start to play again',c.width/2,c.height/2+22);
+}
+
+// ---- MEMORY ----
+const MEM_E=['💕','🌸','✦','🦋','🌺','💝','🌙','🎀'];
+let mCards=[],mFlipped=[],mMoves=0,mLock=false;
+function startMem(){
+  mMoves=0;document.getElementById('memMoves').textContent='0';mFlipped=[];mLock=false;
+  const pairs=[...MEM_E,...MEM_E].sort(()=>Math.random()-.5);
+  mCards=pairs.map((e,i)=>({id:i,e,flipped:false,matched:false}));
+  const b=document.getElementById('memBoard');b.innerHTML='';
+  mCards.forEach(card=>{
+    const el=document.createElement('div');
+    el.style.cssText=`height:80px;background:linear-gradient(135deg,rgba(232,81,122,0.2),rgba(180,60,120,0.3));
+    border:1px solid rgba(232,81,122,0.3);border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.7rem;cursor:pointer;transition:all 0.3s;color:transparent;user-select:none;`;
+    el.textContent=card.e;
+    el.addEventListener('click',()=>flipMem(card.id));
+    el.id='mc'+card.id;b.appendChild(el);
+  });
+}
+function flipMem(id){
+  if(mLock)return;const card=mCards[id];
+  if(card.flipped||card.matched)return;
+  card.flipped=true;const el=document.getElementById('mc'+id);
+  el.style.background='rgba(255,255,255,0.06)';el.style.color=el.style.color==='transparent'?'var(--text)':'var(--text)';
+  el.style.color='var(--text)';el.style.transform='scale(1.05)';
+  el.style.borderColor='rgba(232,81,122,0.6)';
+  mFlipped.push(id);
+  if(mFlipped.length===2){
+    mLock=true;mMoves++;document.getElementById('memMoves').textContent=mMoves;
+    const[a,b]=mFlipped;
+    if(mCards[a].e===mCards[b].e){
+      mCards[a].matched=mCards[b].matched=true;
+      [a,b].forEach(i=>{document.getElementById('mc'+i).style.background='rgba(100,200,100,0.15)';document.getElementById('mc'+i).style.borderColor='rgba(100,200,100,0.5)';});
+      mFlipped=[];mLock=false;
+      if(mCards.every(c=>c.matched)){setTimeout(()=>{boom();toast((lang==='ar'?'🎉 أحسنتِ! في ':'🎉 You won in ')+mMoves+(lang==='ar'?' محاولة!':' moves!'),3000);},300);}
+    } else {
+      setTimeout(()=>{
+        [a,b].forEach(i=>{const e=document.getElementById('mc'+i);mCards[i].flipped=false;e.style.background='linear-gradient(135deg,rgba(232,81,122,0.2),rgba(180,60,120,0.3))';e.style.color='transparent';e.style.transform='';e.style.borderColor='rgba(232,81,122,0.3)';});
+        mFlipped=[];mLock=false;
+      },900);
+    }
+  }
+}
+// ===================== ADKAR =====================
+const ADKAR_SABAH = [
+  {text:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ...",tr:"Al-Fatiha",en:"Recite Surah Al-Fatiha",repeat:1},
+  {text:"اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",tr:"Ayat Al-Kursi",en:"Whoever recites Ayat Al-Kursi in the morning is protected until evening.",repeat:1},
+  {text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",tr:"Asbahna wa asbahal mulku lillah...",en:"We have entered morning and at this very time unto Allah belongs all sovereignty.",repeat:1},
+  {text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",tr:"Allahumma bika asbahna...",en:"O Allah, by You we enter the morning, and by You we enter the evening, by You we live and by You we die.",repeat:1},
+  {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",tr:"Sayyid Al-Istighfar",en:"The Master of Seeking Forgiveness — whoever says it with conviction in the morning and dies that day will enter Paradise.",repeat:1},
+  {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",tr:"Allahumma inni as'aluka al-'afiyah...",en:"O Allah, I ask You for well-being in this world and the Hereafter.",repeat:1},
+  {text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",tr:"Allahumma 'afini fi badani...",en:"O Allah, grant me health in my body. O Allah, grant me health in my hearing. O Allah, grant me health in my sight.",repeat:3},
+  {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",tr:"Hasbiyallahu la ilaha illa huwa...",en:"Allah is sufficient for me, there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne.",repeat:7},
+  {text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",tr:"Bismillahillazi la yadurru...",en:"In the name of Allah, with whose name nothing can cause harm on earth or in heaven, and He is the All-Hearing, All-Knowing.",repeat:3},
+  {text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",tr:"Raditu billahi rabban...",en:"I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet.",repeat:3},
+  {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",tr:"Subhana Allah wa bihamdih",en:"Glory be to Allah and His is the praise. (Whoever says this 100 times, their sins are forgiven even if they are like the foam of the sea)",repeat:100},
+  {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",tr:"La ilaha illallah wahdahu la sharika lah...",en:"None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things competent.",repeat:10},
+];
+
+const ADKAR_MASA = [
+  {text:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",tr:"Ayat Al-Kursi",en:"Whoever recites Ayat Al-Kursi in the evening is protected until morning.",repeat:1},
+  {text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",tr:"Amsayna wa amsal mulku lillah...",en:"We have entered evening and at this very time unto Allah belongs all sovereignty.",repeat:1},
+  {text:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",tr:"Allahumma bika amsayna...",en:"O Allah, by You we enter the evening, and by You we enter the morning, by You we live and by You we die.",repeat:1},
+  {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...",tr:"Sayyid Al-Istighfar (evening)",en:"The Master of Seeking Forgiveness — whoever says it with conviction in the evening and dies that night will enter Paradise.",repeat:1},
+  {text:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",tr:"Allahumma inni amsaytu ush-hiduk...",en:"O Allah, I take You as witness and the bearers of Your Throne, Your angels and all creation that You are Allah, none has the right to be worshipped except You alone.",repeat:4},
+  {text:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",tr:"Allahumma ma amsa bi min ni'mah...",en:"O Allah, whatever blessing I have received in the evening or any of Your creation have received, it is from You alone.",repeat:1},
+  {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",tr:"Allahumma inni as'aluka al-'afwa wal-'afiyah...",en:"O Allah, I ask You for pardon and well-being in this world and the Hereafter.",repeat:1},
+  {text:"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",tr:"Allahummaghfirli dhambi kullahu...",en:"O Allah, forgive me all my sins, the small and the great, the first and the last, the open and the secret.",repeat:1},
+  {text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",tr:"Bismillahillazi la yadurru...",en:"In the name of Allah, with whose name nothing can cause harm on earth or in heaven.",repeat:3},
+  {text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",tr:"A'udhu bikalimatiAllahi attammat...",en:"I seek refuge in the perfect words of Allah from the evil of what He has created.",repeat:3},
+];
+
+const ADKAR_DUAA = [
+  {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ",tr:"Allahumma inni as'aluka al-jannah...",en:"O Allah, I ask You for Paradise and whatever words or deeds bring one closer to it, and I seek refuge in You from the Fire.",repeat:1},
+  {text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",tr:"Rabbana atina fid-dunya hasanah...",en:"Our Lord, give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire.",repeat:1},
+  {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",tr:"Allahumma inni a'udhu bika minal-hammi wal-hazan...",en:"O Allah, I seek refuge in You from worry and grief, from incapacity and laziness, from cowardice and miserliness, and from the burden of debt and the tyranny of people.",repeat:1},
+  {text:"اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",tr:"Allahumma hdini wa saddidni",en:"O Allah, guide me and set me aright.",repeat:1},
+  {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",tr:"Allahumma inni as'aluka 'ilman nafi'an...",en:"O Allah, I ask You for beneficial knowledge, pure sustenance, and accepted deeds.",repeat:1},
+  {text:"اللَّهُمَّ فَارِجَ الْهَمِّ، كَاشِفَ الْغَمِّ، مُجِيبَ دَعْوَةِ الْمُضْطَرِّينَ، رَحْمَنَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا، أَنْتَ تَرْحَمُنِي فَارْحَمْنِي بِرَحْمَةٍ تُغْنِينِي بِهَا عَنْ رَحْمَةِ مَنْ سِوَاكَ",tr:"Allahumma farija al-hamm...",en:"O Allah, Reliever of worry, Remover of grief, Answerer of the call of the distressed, Most Merciful of this world and the Hereafter, have mercy on me.",repeat:1},
+  {text:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي",tr:"Rabbi ishrah li sadri...",en:"My Lord, expand my breast and ease my task, and untie the knot from my tongue that they may understand my speech.",repeat:1},
+  {text:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",tr:"Hasbunallahu wa ni'mal wakil",en:"Allah is sufficient for us and He is the best Disposer of affairs.",repeat:1},
+  {text:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",tr:"La ilaha illa anta subhanaka inni kuntu mina dh-dhalimin",en:"Dua of Prophet Yunus (AS) — None has the right to be worshipped except You; glory be to You; I was indeed one of the wrongdoers.",repeat:1},
+  {text:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",tr:"Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik",en:"O Allah, help me to remember You, to thank You, and to worship You in the best manner.",repeat:1},
+];
+
+const TASBIH_OPTIONS = [
+  {ar:"سُبْحَانَ اللَّهِ",en:"Subhan Allah",target:33},
+  {ar:"الْحَمْدُ لِلَّهِ",en:"Alhamdulillah",target:33},
+  {ar:"اللَّهُ أَكْبَرُ",en:"Allahu Akbar",target:33},
+  {ar:"لَا إِلَهَ إِلَّا اللَّهُ",en:"La ilaha illallah",target:100},
+  {ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",en:"Salawat on the Prophet ﷺ",target:100},
+  {ar:"أَسْتَغْفِرُ اللَّهَ",en:"Astaghfirullah",target:100},
+];
+
+let adkarCounters={};
+let tasbihCount=0,tasbihTarget=33,tasbihIdx=0;
+let currentAdkarTab='sabah';
+
+function switchAdkar(tab, el){
+  currentAdkarTab=tab;
+  document.querySelectorAll('.adkar-tab').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderAdkar();
+}
+
+function renderAdkar(){
+  const el=document.getElementById('adkarContent');
+  if(!el) return;
+  if(currentAdkarTab==='tasbih'){renderTasbih();return;}
+  const data=currentAdkarTab==='sabah'?ADKAR_SABAH:currentAdkarTab==='masa'?ADKAR_MASA:ADKAR_DUAA;
+  el.innerHTML=`<div class="adkar-grid">${data.map((a,i)=>{
+    const key=currentAdkarTab+'_'+i;
+    if(!adkarCounters[key]) adkarCounters[key]=0;
+    const done=adkarCounters[key]>=a.repeat;
+    return `<div class="adkar-card" id="acard_${key}">
+      <div class="adkar-number">${String(i+1).padStart(2,'0')}</div>
+      <div class="adkar-text">${a.text.replace(/\n/g,'<br>')}</div>
+      <div class="adkar-transliteration">${a.tr}</div>
+      <div class="adkar-meaning">${a.en}</div>
+      <div class="adkar-repeat ${done?'done':''}" id="arep_${key}" onclick="tapAdkar('${key}',${a.repeat})">
+        <span class="adkar-counter" id="acnt_${key}">${adkarCounters[key]}</span>
+        <span>/ ${a.repeat}x</span>
+        ${done?'✓':''}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function tapAdkar(key,max){
+  if(adkarCounters[key]===undefined) adkarCounters[key]=0;
+  if(adkarCounters[key]<max){
+    adkarCounters[key]++;
+    document.getElementById('acnt_'+key).textContent=adkarCounters[key];
+    if(adkarCounters[key]>=max){
+      const rep=document.getElementById('arep_'+key);
+      if(rep){rep.classList.add('done');rep.innerHTML='<span>✓ '+max+'x</span>';}
+    }
+  }
+}
+
+function renderTasbih(){
+  const el=document.getElementById('adkarContent');
+  const t=TASBIH_OPTIONS[tasbihIdx];
+  const dots=Array.from({length:Math.min(tasbihTarget,33)},(_,i)=>`<div class="tasbih-dot ${i<Math.min(tasbihCount,33)?'lit':''}"></div>`).join('');
+  el.innerHTML=`
+    <div class="tasbih-select">
+      ${TASBIH_OPTIONS.map((o,i)=>`<button class="tsb-btn ${i===tasbihIdx?'active':''}" onclick="setTasbih(${i})">${o.ar}</button>`).join('')}
+    </div>
+    <div class="tasbih-wrap">
+      <div style="font-family:var(--font-ar);font-size:1.5rem;color:var(--gold);margin-bottom:6px;direction:rtl">${t.ar}</div>
+      <div style="font-size:0.82rem;color:var(--textmuted);margin-bottom:24px">${t.en}</div>
+      <div class="tasbih-progress">${dots}</div>
+      <div class="tasbih-count">${tasbihCount}</div>
+      <div class="tasbih-label ${lang==='ar'?'ar':''}">
+        ${lang==='ar'?`من ${tasbihTarget}`:`of ${tasbihTarget}`}
+      </div>
+      <div class="tasbih-bead" onclick="tapTasbih()">📿</div>
+      <div class="ctrl-row" style="margin-top:16px">
+        <button class="btn btn-ghost" onclick="resetTasbih()">↺ <span class="n-en">Reset</span><span class="n-ar" style="${lang==='en'?'display:none':''}">إعادة</span></button>
+      </div>
+      ${tasbihCount>=tasbihTarget?`<div style="color:#90ee90;font-family:var(--font-ar);font-size:1.1rem;margin-top:16px;animation:fadeUp 0.4s ease">✓ ${lang==='ar'?'اكتملت! بارك الله فيكِ 🤲':'Complete! May Allah bless you 🤲'}</div>`:''}
+    </div>`;
+}
+
+function setTasbih(i){
+  tasbihIdx=i;tasbihCount=0;tasbihTarget=TASBIH_OPTIONS[i].target;
+  renderTasbih();
+}
+function tapTasbih(){
+  if(tasbihCount<tasbihTarget){
+    tasbihCount++;
+    // vibrate on mobile
+    if(navigator.vibrate) navigator.vibrate(30);
+    renderTasbih();
+    if(tasbihCount>=tasbihTarget) boom();
+  }
+}
+function resetTasbih(){tasbihCount=0;renderTasbih();}
+
+// ===================== SALAT / PRAYER TIMES =====================
+let salatData=null, salatCoords=null, salatCityName='', salatTimer=null;
+
+const SALAT_NAMES={
+  Fajr:   {ar:'الفجر',  en:'Fajr',    icon:'🌙'},
+  Sunrise:{ar:'الشروق', en:'Sunrise',  icon:'🌅'},
+  Dhuhr:  {ar:'الظهر',  en:'Dhuhr',   icon:'☀️'},
+  Asr:    {ar:'العصر',  en:'Asr',      icon:'🌤'},
+  Maghrib:{ar:'المغرب', en:'Maghrib',  icon:'🌇'},
+  Isha:   {ar:'العشاء', en:'Isha',     icon:'🌃'},
+};
+const SALAT_ORDER=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+
+function getSalatLocation(){
+  if(!navigator.geolocation){
+    showSalatError(lang==='ar'?'المتصفح لا يدعم تحديد الموقع':'Geolocation not supported by your browser');
+    return;
+  }
+  document.getElementById('salatBody').innerHTML=`<div class="salat-loading"><div style="font-size:2rem;margin-bottom:12px;animation:jokeWobble 1s infinite">🕌</div><div>${lang==='ar'?'جارٍ تحديد موقعكِ...':'Detecting your location...'}</div></div>`;
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      salatCoords={lat:pos.coords.latitude, lng:pos.coords.longitude};
+      reverseGeocode(salatCoords.lat, salatCoords.lng);
+      loadSalatTimes();
+    },
+    err=>{
+      // fallback: ask for manual city
+      showSalatManual();
+    },
+    {timeout:8000}
+  );
+}
+
+async function reverseGeocode(lat,lng){
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`);
+    const d=await r.json();
+    const city=d.address.city||d.address.town||d.address.village||d.address.county||'';
+    const country=d.address.country||'';
+    salatCityName=city+(city&&country?', ':'')+country;
+    const lbl=document.getElementById('salatLocLabel');
+    const lblAr=document.getElementById('salatLocLabelAr');
+    if(lbl) lbl.textContent='📍 '+salatCityName;
+    if(lblAr) lblAr.textContent='📍 '+salatCityName;
+  }catch(e){}
+}
+
+function showSalatManual(){
+  document.getElementById('salatBody').innerHTML=`
+    <div class="card" style="text-align:center">
+      <div style="font-size:0.9rem;color:var(--textmuted);margin-bottom:16px" class="n-en">Location access denied. Enter your city manually:</div>
+      <div style="font-size:0.9rem;color:var(--textmuted);margin-bottom:16px;font-family:var(--font-ar);direction:rtl;display:none" class="n-ar">تم رفض الوصول إلى الموقع. أدخلي مدينتكِ يدوياً:</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input id="salatCityInput" class="form-input" style="max-width:240px" placeholder="e.g. Fes, Casablanca, Riyadh...">
+        <button class="btn" onclick="loadSalatByCity()">🔍 <span class="n-en">Search</span><span class="n-ar" style="display:none">بحث</span></button>
+      </div>
+    </div>`;
+}
+
+async function loadSalatByCity(){
+  const city=document.getElementById('salatCityInput')?.value?.trim();
+  if(!city) return;
+  document.getElementById('salatBody').innerHTML=`<div class="salat-loading">${lang==='ar'?'جارٍ البحث...':'Searching...'}</div>`;
+  try{
+    const geo=await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(city)}&format=json&limit=1`);
+    const gd=await geo.json();
+    if(!gd.length){showSalatError(lang==='ar'?'لم يتم العثور على المدينة':'City not found');return;}
+    salatCoords={lat:parseFloat(gd[0].lat),lng:parseFloat(gd[0].lon)};
+    salatCityName=gd[0].display_name.split(',').slice(0,2).join(',');
+    const lbl=document.getElementById('salatLocLabel');
+    const lblAr=document.getElementById('salatLocLabelAr');
+    if(lbl) lbl.textContent='📍 '+salatCityName;
+    if(lblAr) lblAr.textContent='📍 '+salatCityName;
+    loadSalatTimes();
+  }catch(e){showSalatError(lang==='ar'?'خطأ في البحث':'Search error');}
+}
+
+async function loadSalatTimes(){
+  if(!salatCoords){getSalatLocation();return;}
+  const method=document.getElementById('salatMethod')?.value||'3';
+  const now=new Date();
+  const dd=String(now.getDate()).padStart(2,'0');
+  const mm=String(now.getMonth()+1).padStart(2,'0');
+  const yyyy=now.getFullYear();
+  document.getElementById('salatBody').innerHTML=`<div class="salat-loading">${lang==='ar'?'جارٍ تحميل أوقات الصلاة...':'Loading prayer times...'}</div>`;
+  try{
+    const url=`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${salatCoords.lat}&longitude=${salatCoords.lng}&method=${method}`;
+    const r=await fetch(url);
+    const d=await r.json();
+    if(d.code!==200){showSalatError('API error: '+d.status);return;}
+    salatData=d.data;
+    renderSalatTimes();
+    // update countdown every second
+    if(salatTimer) clearInterval(salatTimer);
+    salatTimer=setInterval(updateSalatCountdown,1000);
+  }catch(e){
+    showSalatError(lang==='ar'?'فشل تحميل البيانات. تحقق من الاتصال بالإنترنت.':'Failed to load. Check your internet connection.');
+  }
+}
+
+function renderSalatTimes(){
+  if(!salatData) return;
+  const t=salatData.timings;
+  const hijri=salatData.date.hijri;
+  const greg=salatData.date.gregorian;
+  const now=new Date();
+  const nowMin=now.getHours()*60+now.getMinutes();
+  // find next prayer
+  let nextIdx=-1;
+  const times=SALAT_ORDER.map(name=>{
+    const raw=t[name];
+    const [h,m]=raw.split(':').map(Number);
+    return {name,min:h*60+m,time:formatTime12(h,m)};
+  });
+  for(let i=0;i<times.length;i++){if(times[i].min>nowMin){nextIdx=i;break;}}
+  if(nextIdx===-1) nextIdx=0; // wrap to fajr next day
+
+  const hijriStr=`${hijri.day} ${hijri.month.ar} ${hijri.year} هـ`;
+  const gregStr=`${greg.weekday.en}, ${greg.day} ${greg.month.en} ${greg.year}`;
+
+  let html=`
+    <div class="salat-date-bar">
+      <div class="salat-date">${gregStr}</div>
+      <div class="salat-hijri">${hijriStr}</div>
+    </div>
+    <div class="salat-countdown" id="salatCd"></div>
+    <div class="salat-grid">`;
+
+  times.forEach((s,i)=>{
+    const info=SALAT_NAMES[s.name];
+    const isNext=i===nextIdx;
+    const passed=s.min<nowMin&&!isNext;
+    html+=`<div class="salat-card ${isNext?'next-prayer':''} ${passed?'passed':''}">
+      <div class="salat-icon">${info.icon}</div>
+      <div class="salat-name-ar">${info.ar}</div>
+      <div class="salat-name-en">${info.en}</div>
+      <div class="salat-time">${s.time}</div>
+      ${isNext?`<div class="salat-next-badge">${lang==='ar'?'التالية':'Next'}</div>`:''}
+    </div>`;
+  });
+
+  html+=`</div>`;
+
+  // Extra: full timings table (Imsak, Midnight etc.)
+  const extras=['Imsak','Midnight','Firstthird','Lastthird'];
+  const extraNames={Imsak:{ar:'الإمساك',en:'Imsak'},Midnight:{ar:'منتصف الليل',en:'Midnight'},Firstthird:{ar:'الثلث الأول',en:'First Third'},Lastthird:{ar:'الثلث الأخير',en:'Last Third'}};
+  let extraHtml='';
+  extras.forEach(k=>{if(t[k]){const n=extraNames[k];extraHtml+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><span style="color:var(--textmuted);font-size:0.85rem">${lang==='ar'?n.ar:n.en}</span><span style="font-family:var(--font-en);color:var(--text);font-size:0.95rem">${t[k]}</span></div>`;}});
+  if(extraHtml){
+    html+=`<div class="card" style="margin-top:8px">
+      <div style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--lavender);margin-bottom:14px" class="n-en">Additional Times</div>
+      <div style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--lavender);margin-bottom:14px;font-family:var(--font-ar);display:none" class="n-ar">أوقات إضافية</div>
+      ${extraHtml}
+    </div>`;
+  }
+
+  document.getElementById('salatBody').innerHTML=html;
+  updateSalatCountdown();
+}
+
+function formatTime12(h,m){
+  const ampm=h>=12?'PM':'AM';
+  const hh=h%12||12;
+  return `${hh}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+
+function updateSalatCountdown(){
+  const cd=document.getElementById('salatCd');
+  if(!cd||!salatData) return;
+  const t=salatData.timings;
+  const now=new Date();
+  const nowMin=now.getHours()*60+now.getMinutes();
+  const nowSec=nowMin*60+now.getSeconds();
+  let nextName='',nextMin=0,diff=0;
+  for(let i=0;i<SALAT_ORDER.length;i++){
+    const name=SALAT_ORDER[i];
+    const [h,m]=t[name].split(':').map(Number);
+    const pMin=h*60+m;
+    if(pMin*60>nowSec){nextName=name;nextMin=pMin;diff=pMin*60-nowSec;break;}
+  }
+  if(!nextName){
+    // after Isha, count to Fajr next day
+    nextName='Fajr';
+    const [h,m]=t['Fajr'].split(':').map(Number);
+    const fajrSec=(h*60+m)*60;
+    diff=24*3600-nowSec+fajrSec;
+  }
+  const info=SALAT_NAMES[nextName];
+  const hh=Math.floor(diff/3600);
+  const mm=Math.floor((diff%3600)/60);
+  const ss=diff%60;
+  const timeStr=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+  cd.innerHTML=`
+    <div class="salat-countdown-label ${lang==='ar'?'ar n-ar':'n-en'}">${lang==='ar'?'الوقت المتبقي حتى':'Time until next prayer'}</div>
+    <div class="salat-countdown-time">${timeStr}</div>
+    <div class="salat-countdown-name ${lang==='ar'?'ar':''}">${lang==='ar'?info.ar+' '+info.icon:info.en+' '+info.icon}</div>`;
+}
+
+function showSalatError(msg){
+  document.getElementById('salatBody').innerHTML=`<div class="salat-error">⚠️ ${msg}<br><br><button class="btn btn-ghost" onclick="showSalatManual()">${lang==='ar'?'أدخلي المدينة يدوياً':'Enter city manually'}</button></div>`;
+}
+
+
+
+// ===================== CHAT =====================
+const FB_URL  = 'https://hithere-hiii-default-rtdb.firebaseio.com';
+const CHAT_ROOM = 'room1';
+const CHAT_ME   = 'ibtissam';
+const CHAT_THEM = 'knight';
+
+let chatPollTm=null, chatTypingTm=null, chatLastCount=0, chatInited=false;
+
+function initChat(){
+  if(chatInited)return;
+  chatInited=true;
+  chatPoll();
+  chatPollTm=setInterval(chatPoll,1500);
+  setInterval(chatPollTyping,2500);
+}
+
+async function chatPoll(){
+  try{
+    const r=await fetch(`${FB_URL}/chats/${CHAT_ROOM}/messages.json?orderBy="ts"&limitToLast=200`,
+      {headers:{Accept:'application/json'},cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const data=await r.json();
+    setChatConn('ok');
+    renderChatMessages(data);
+  }catch(e){setChatConn('err');}
+}
+
+function setChatConn(s){
+  const el=document.getElementById('chatConnStatus');if(!el)return;
+  if(s==='ok'){el.textContent='';el.className='chat-conn-status connected';}
+  else{el.textContent='⚠️ '+(lang==='ar'?'جارٍ إعادة الاتصال…':'Reconnecting…');el.className='chat-conn-status error';}
+}
+
+function renderChatMessages(data){
+  const el=document.getElementById('chatMessages');if(!el)return;
+  if(!data){
+    el.innerHTML=`<div class="chat-empty"><div style="font-size:2.5rem">💌</div><div>${lang==='ar'?'لا رسائل بعد — قولي مرحباً!':'No messages yet — say hello!'}</div></div>`;
+    return;
+  }
+  const arr=Object.entries(data).map(([k,v])=>({...v,_key:k})).sort((a,b)=>a.ts-b.ts);
+  if(!arr.length){
+    el.innerHTML=`<div class="chat-empty"><div style="font-size:2.5rem">💌</div><div>${lang==='ar'?'لا رسائل بعد':'No messages yet'}</div></div>`;
+    return;
+  }
+  if(arr.length===chatLastCount)return;
+  chatLastCount=arr.length;
+  const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<60;
+  let html='';let lastDate='';
+  arr.forEach(m=>{
+    const d=new Date(m.ts);
+    const ds=d.toLocaleDateString(lang==='ar'?'ar-SA':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+    if(ds!==lastDate){html+=`<div class="msg-date-divider">${ds}</div>`;lastDate=ds;}
+    const mine=m.from===CHAT_ME;
+    const ts=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    const isAr=/[\u0600-\u06FF]/.test(m.text);
+    html+=`<div class="msg-row ${mine?'mine':'theirs'}">
+      <div class="msg-avatar-sm">${mine?'👩':'🗡️'}</div>
+      <div class="msg-bubble${isAr?' ar':''}">${chatEsc(m.text)}<span class="msg-time">${ts}${mine?' ✓':''}</span></div>
+    </div>`;
+  });
+  el.innerHTML=html;
+  if(atBottom||arr[arr.length-1].from===CHAT_ME)el.scrollTop=el.scrollHeight;
+}
+
+async function sendChatMsg(){
+  const inp=document.getElementById('chatInput');if(!inp)return;
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';inp.style.height='auto';
+  chatLastCount=0; // force re-render on next poll
+  try{
+    await fetch(`${FB_URL}/chats/${CHAT_ROOM}/messages.json`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({from:CHAT_ME,text,ts:Date.now()})
+    });
+    clearChatTyping();
+    chatPoll(); // immediate refresh
+  }catch(e){toast(lang==='ar'?'فشل الإرسال':'Send failed — check internet');}
+}
+
+function chatKeyDown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMsg();}}
+function chatInputResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
+
+async function sendTyping(){
+  if(chatTypingTm)clearTimeout(chatTypingTm);
+  try{await fetch(`${FB_URL}/chats/${CHAT_ROOM}/typing/${CHAT_ME}.json`,
+    {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({ts:Date.now()})});}catch(e){}
+  chatTypingTm=setTimeout(clearChatTyping,3000);
+}
+async function clearChatTyping(){
+  try{await fetch(`${FB_URL}/chats/${CHAT_ROOM}/typing/${CHAT_ME}.json`,{method:'DELETE'});}catch(e){}
+}
+async function chatPollTyping(){
+  if(!document.getElementById('chatSection')?.classList.contains('active'))return;
+  try{
+    const r=await fetch(`${FB_URL}/chats/${CHAT_ROOM}/typing/${CHAT_THEM}.json`,{cache:'no-store'});
+    const d=await r.json();
+    const el=document.getElementById('chatTyping');if(!el)return;
+    if(d&&Date.now()-d.ts<4000){el.textContent=lang==='ar'?'Knight يكتب…':'Knight is typing…';}
+    else el.textContent='';
+  }catch(e){}
+}
+function chatEsc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+/* ─── iOS KEYBOARD FIX FOR CHAT ─── */
+function fixChatViewport(){
+  const chatWrap = document.querySelector('.chat-wrap');
+  if(!chatWrap) return;
+  const vvh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const used = 200; // approx topbar + section header + nav
+  chatWrap.style.height = Math.max(300, vvh - used) + 'px';
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', fixChatViewport);
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const inp = document.getElementById('chatInput');
+  if(inp){
+    inp.setAttribute('style', 'font-size:16px'); // prevent iOS zoom
+    inp.addEventListener('focus', ()=>{
+      setTimeout(()=>{
+        const m = document.getElementById('chatMessages');
+        if(m) m.scrollTop = m.scrollHeight;
+        fixChatViewport();
+      }, 350);
+    });
+  }
+});
+
+</script>
+</body>
+</html>
